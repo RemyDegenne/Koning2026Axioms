@@ -1,0 +1,96 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nickmath}[2026/02/13 Minimal personal math notation]
+
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+
+% Preserve selected LaTeX built-ins before strict namespace overrides.
+\let\Pilcrow\P
+\let\HungarianDoubleAcute\H
+\let\PolishLStroke\L
+\let\ScandinavianOStroke\O
+\let\SectionSymbol\S
+
+% Strict mathcal namespace: \A ... \Z.
+\def\A{\ensuremath{\mathcal{A}}}
+\def\B{\ensuremath{\mathcal{B}}}
+\def\C{\ensuremath{\mathcal{C}}}
+\def\D{\ensuremath{\mathcal{D}}}
+\def\E{\ensuremath{\mathcal{E}}}
+\def\F{\ensuremath{\mathcal{F}}}
+\def\G{\ensuremath{\mathcal{G}}}
+\def\H{\ensuremath{\mathcal{H}}}
+\def\I{\ensuremath{\mathcal{I}}}
+\def\J{\ensuremath{\mathcal{J}}}
+\def\K{\ensuremath{\mathcal{K}}}
+\def\L{\ensuremath{\mathcal{L}}}
+\def\M{\ensuremath{\mathcal{M}}}
+\def\N{\ensuremath{\mathcal{N}}}
+\def\O{\ensuremath{\mathcal{O}}}
+\def\P{\ensuremath{\mathcal{P}}}
+\def\Q{\ensuremath{\mathcal{Q}}}
+\def\R{\ensuremath{\mathcal{R}}}
+\def\S{\ensuremath{\mathcal{S}}}
+\def\T{\ensuremath{\mathcal{T}}}
+\def\U{\ensuremath{\mathcal{U}}}
+\def\V{\ensuremath{\mathcal{V}}}
+\def\W{\ensuremath{\mathcal{W}}}
+\def\X{\ensuremath{\mathcal{X}}}
+\def\Y{\ensuremath{\mathcal{Y}}}
+\def\Z{\ensuremath{\mathcal{Z}}}
+
+% Strict mathbb namespace: \bA ... \bZ.
+\def\bA{\ensuremath{\mathbb{A}}}
+\def\bB{\ensuremath{\mathbb{B}}}
+\def\bC{\ensuremath{\mathbb{C}}}
+\def\bD{\ensuremath{\mathbb{D}}}
+\def\bE{\ensuremath{\mathbb{E}}}
+\def\bF{\ensuremath{\mathbb{F}}}
+\def\bG{\ensuremath{\mathbb{G}}}
+\def\bH{\ensuremath{\mathbb{H}}}
+\def\bI{\ensuremath{\mathbb{I}}}
+\def\bJ{\ensuremath{\mathbb{J}}}
+\def\bK{\ensuremath{\mathbb{K}}}
+\def\bL{\ensuremath{\mathbb{L}}}
+\def\bM{\ensuremath{\mathbb{M}}}
+\def\bN{\ensuremath{\mathbb{N}}}
+\def\bO{\ensuremath{\mathbb{O}}}
+\def\bP{\ensuremath{\mathbb{P}}}
+\def\bQ{\ensuremath{\mathbb{Q}}}
+\def\bR{\ensuremath{\mathbb{R}}}
+\def\bS{\ensuremath{\mathbb{S}}}
+\def\bT{\ensuremath{\mathbb{T}}}
+\def\bU{\ensuremath{\mathbb{U}}}
+\def\bV{\ensuremath{\mathbb{V}}}
+\def\bW{\ensuremath{\mathbb{W}}}
+\def\bX{\ensuremath{\mathbb{X}}}
+\def\bY{\ensuremath{\mathbb{Y}}}
+\def\bZ{\ensuremath{\mathbb{Z}}}
+
+% Expectation and indicator helpers.
+\newcommand{\Ex}{\ensuremath{\mathrm{E}}}
+\newcommand{\ind}[1]{\ensuremath{1\left\{#1\right\}}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\e}{\varepsilon}
+
+% Stochastic shorthand.
+\newcommand{\eqd}{\stackrel{\textnormal{d}}{=}}
+\newcommand{\dto}{\stackrel{\textnormal{d}}{\to}}
+\newcommand{\asto}{\stackrel{\textnormal{a.s.}}{\to}}
+\newcommand{\aseq}{\stackrel{\textnormal{a.s.}}{=}}
+\newcommand{\asgeq}{\stackrel{\textnormal{a.s.}}{\geq}}
+\newcommand{\asleq}{\stackrel{\textnormal{a.s.}}{\leq}}
+\newcommand{\iidsim}{\stackrel{\textnormal{i.i.d.}}{\sim}}
+\newcommand{\simiid}{\,{\buildrel \textnormal{iid} \over \sim\,}}
+
+% Core operators used frequently.
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+
+% Definition equality.
+\newcommand{\eqdef}{:=}
+
+% Usage examples:
+% P(A \mid B), \Pr(A \mid B), \Ex^P[X], \E (= \mathcal{E}), \ind{A}

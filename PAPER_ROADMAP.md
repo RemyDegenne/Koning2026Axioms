@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Axioms for validity: from tests, e-values and p-values to decisions
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Koning2026Axioms · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

@@ -1,14 +1,14 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "Kon26b": {
+    "uri": "https://arxiv.org/abs/2605.28429",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "Kon26b",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "title": "Axioms for validity: from tests, e-values and p-values to decisions",
+      "author": [{"family": "Koning", "given": "Nick W."}],
       "issued": {"date-parts": [[2026]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2605.28429"},
+    "version": "v7"
   }
 }

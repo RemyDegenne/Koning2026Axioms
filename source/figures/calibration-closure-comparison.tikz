@@ -1,0 +1,108 @@
+% Input-ready figure. Requires amsmath and tikz.
+% Matches the layout and schematic cutoffs of evidence-axioms.tikz.
+% Panels (b) and (c) separately add a closure axiom to panel (a).
+\begingroup%
+\definecolor{ccValid}{HTML}{126B60}%
+\definecolor{ccValidFill}{HTML}{DDEDE7}%
+\definecolor{ccInvalid}{HTML}{B55332}%
+\definecolor{ccInvalidFill}{HTML}{F7E3D9}%
+\definecolor{ccUnknown}{HTML}{EDF0F2}%
+\definecolor{ccGray}{HTML}{65707A}%
+\def\ccA{0.40}%
+\def\ccB{0.66}%
+% The basis maps the probability coordinates (x,y) to an equilateral triangle.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\fontsize{12}{14}\selectfont,
+  line cap=round,line join=round,
+  cc vertex/.style={font=\fontsize{12}{14}\selectfont,inner sep=2pt},
+  cc region/.style={font=\fontsize{10}{12}\selectfont,inner sep=0pt,align=center},
+  cc cutoff/.style={circle,fill=ccValid,draw=ccValid,
+    inner sep=0pt,minimum size=4.2pt},
+  cc invalid point/.style={circle,fill=ccInvalid,draw=ccInvalid,
+    inner sep=0pt,minimum size=3.6pt}
+]
+
+\node at (1.80,4.55) {(a) \ref{axiom:evalue_distribution} + \ref{axiom:evalue_calibration} + \ref{axiom:monotonicity}};
+\node at (6.55,4.55) {(b) Panel (a) + \ref{axiom:comonotone}};
+\node at (11.30,4.55) {(c) Panel (a) + \ref{axiom:evalue_mixing_valid}};
+
+\foreach \panel/\offset in {1/0,2/4.75,3/9.50}{
+  \begin{scope}[shift={(\offset,0.45)},x={(3.6cm,0cm)},y={(1.8cm,3.117691cm)}]
+    \coordinate (N) at (0,0);
+    \coordinate (R) at (1,0);
+    \coordinate (S) at (0,1);
+    \coordinate (A) at (\ccA,0);
+    \coordinate (B) at (0,\ccB);
+    \coordinate (C) at (\ccA,{\ccB-\ccA});
+    \coordinate (D) at (0,\ccA);
+
+    \fill[ccUnknown] (N)--(R)--(S)--cycle;
+    \fill[ccInvalidFill] (A)--(R)--(S)--(B)--(C)--cycle;
+    \ifnum\panel=1
+      % Monotonicity fills only the lower triangle and the calibrated axes.
+      \fill[ccValidFill] (N)--(A)--(D)--cycle;
+    \else\ifnum\panel=2
+      \fill[ccValidFill] (N)--(A)--(C)--(B)--cycle;
+    \else
+      \fill[ccValidFill] (N)--(A)--(B)--cycle;
+    \fi\fi
+
+    \draw[ccInvalid,line width=1.5pt] (R)--(S);
+    \draw[ccInvalid,line width=1.5pt] (A)--(R);
+    \draw[ccInvalid,line width=1.5pt] (B)--(S);
+    \draw[ccValid,line width=1.5pt] (N)--(A);
+    \draw[ccValid,line width=1.5pt] (N)--(B);
+    \ifnum\panel=2
+      \draw[ccValid,line width=1.5pt] (A)--(C)--(B);
+    \else
+      % The p-validity boundary remains undetermined in panels (a) and (c).
+      \draw[ccGray,line width=1pt] (A)--(C)--(B);
+      \ifnum\panel=1
+        \draw[ccValid,line width=1.5pt] (A)--(D);
+      \else
+        \draw[ccValid,line width=1.5pt] (A)--(B);
+      \fi
+    \fi
+    \ifnum\panel=1
+      \node[cc region,text=ccValid] at (0.15,0.10) {Valid};
+    \else
+      \node[cc region,text=ccValid] at (0.16,0.14) {Valid};
+    \fi
+    \node[cc region,text=ccInvalid] at (0.64,0.14) {Invalid};
+
+    \ifnum\panel=3
+      % An independent mixture in the p/e gap, undetermined by these axioms.
+      \coordinate (U) at ({1.2*\ccA},0);
+      \coordinate (V) at (0,{1.2*\ccB});
+      \coordinate (M) at ($(U)!0.375!(V)$);
+      \draw[ccGray,line width=0.85pt,dash pattern=on 3pt off 3pt]
+        (U)--(V);
+      \node[cc invalid point] at (U) {};
+      \node[cc invalid point] at (V) {};
+      \node[circle,fill=ccGray,draw=ccGray,inner sep=0pt,minimum size=3.6pt] at (M) {};
+    \fi
+
+    \node[cc cutoff] at (A) {};
+    \node[cc cutoff] at (B) {};
+    \node[text=ccValid,below=3pt,inner sep=1pt] at (A) {$a$};
+    \node[text=ccValid,left=3pt,inner sep=1pt] at (B) {$b$};
+    \node[cc vertex,below left=2pt] at (N) {$\mu_n$};
+    \node[cc vertex,below=3pt] at (R) {$\mu_{r_a}$};
+    \node[cc vertex,above=4pt] at (S) {$\mu_{r_b}$};
+  \end{scope}
+}
+
+\node at (1.80,-0.52)
+  {$\text{valid}\ \Longrightarrow\
+    \begin{gathered}x\le a\\[-1pt]x+y\le b\end{gathered}$};
+\node at (6.55,-0.52)
+  {$\text{valid}\ \Longleftrightarrow\
+    \begin{gathered}x\le a\\[-1pt]x+y\le b\end{gathered}$};
+\node at (11.30,-0.52)
+  {$\begin{gathered}
+      \text{e-valid}\ \Longrightarrow\ \text{valid}\\[-1pt]
+      \text{valid}\ \Longrightarrow\ \text{p-valid}
+    \end{gathered}$};
+\end{tikzpicture}%
+\endgroup%

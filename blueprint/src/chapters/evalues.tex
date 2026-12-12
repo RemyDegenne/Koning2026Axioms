@@ -1,0 +1,40 @@
+\chapter{E-validity and p-validity}
+\label{chap:evalues}
+
+Section 4 of \cite{Kon26b}.
+
+\begin{theorem}
+\label{thm:e-value}
+\lean{Koning2026Axioms.theorem_2}
+\leanok
+Calibration and independent selection characterize e-validity \cite[Theorem 2]{Kon26b}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:binary-representation}
+As Theorem~\ref{thm:characterizing}, with general mixtures.
+\end{proof}
+
+\begin{theorem}
+\label{thm:p-value}
+\lean{Koning2026Axioms.theorem_3}
+\leanok
+Calibration, monotonicity and comonotone aggregation characterize p-validity \cite[Theorem 3]{Kon26b}.
+\end{theorem}
+
+\begin{proof}
+The binary evidence variables $e_\alpha = r_\alpha \indic\{e \succsim r_\alpha\}$ and their supremum over rational levels.
+\end{proof}
+
+\begin{proposition}
+\label{prp:invalid-mixture}
+\lean{Koning2026Axioms.proposition_1}
+\leanok
+A p-valid e-invalid law is a mixture of classically invalid binary tests \cite[Proposition 1]{Kon26b}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:binary-representation}
+Lemma~\ref{lem:binary-representation} with $m > 1$.
+\end{proof}
+

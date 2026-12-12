@@ -1,4 +1,4 @@
-# Errata of <title of the paper>
+# Errata of *Axioms for validity: from tests, e-values and p-values to decisions*
 
 Errors found in the paper while formalizing it, with their corrections. Each entry gives where the
 error is (the revision of the paper, the result, the page or equation), the error, the correction,

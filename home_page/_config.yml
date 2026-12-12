@@ -1,10 +1,10 @@
 # Jekyll configuration of the home page, built by the docgen action.
-title: PAPERREPO
-description: by PAPERAUTHOR
+title: Koning2026Axioms
+description: by Remy Degenne
 baseurl: ""
-url: "https://PAPEROWNER.github.io/PAPERREPO"
-github_username: PAPEROWNER
-repository: PAPEROWNER/PAPERREPO
+url: "https://RemyDegenne.github.io/Koning2026Axioms"
+github_username: RemyDegenne
+repository: RemyDegenne/Koning2026Axioms
 
 remote_theme: pages-themes/cayman@v0.2.0
 plugins:

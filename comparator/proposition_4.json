@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_proposition_4",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Koning2026Axioms.proposition_4"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

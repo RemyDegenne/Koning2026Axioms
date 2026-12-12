@@ -1,11 +1,28 @@
 /-
-Copyright (c) 2026 PAPERAUTHOR. All rights reserved.
+Copyright (c) 2026 Remy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PAPERAUTHOR
+Authors: Remy Degenne
 -/
--- One import per file proving a headline result of formalization.yaml, for instance
--- `import PaperLib.PaperResults.Theorem1`. Until then, the library's root.
-import PaperLib
+import Koning2026Axioms.Kon2026b.Theorem1
+import Koning2026Axioms.Kon2026b.Corollary1
+import Koning2026Axioms.Kon2026b.Theorem2
+import Koning2026Axioms.Kon2026b.Theorem3
+import Koning2026Axioms.Kon2026b.Proposition1
+import Koning2026Axioms.Kon2026b.Theorem4
+import Koning2026Axioms.Kon2026b.Theorem5
+import Koning2026Axioms.Kon2026b.Corollary2
+import Koning2026Axioms.Kon2026b.Corollary3
+import Koning2026Axioms.Kon2026b.Proposition7
+import Koning2026Axioms.Kon2026b.Proposition8
+import Koning2026Axioms.Kon2026b.Proposition2
+import Koning2026Axioms.Kon2026b.Proposition3
+import Koning2026Axioms.Kon2026b.Proposition4
+import Koning2026Axioms.Kon2026b.Proposition5
+import Koning2026Axioms.Kon2026b.Corollary4
+import Koning2026Axioms.Kon2026b.Corollary5
+import Koning2026Axioms.Kon2026b.Proposition6
+import Koning2026Axioms.Kon2026b.Theorem6
+import Koning2026Axioms.Kon2026b.Proposition9
 
 /-! # Comparator solution module
 

@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_corollary_3",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Koning2026Axioms.corollary_3",
+        "Koning2026Axioms.maxValidMix._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

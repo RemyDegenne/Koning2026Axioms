@@ -5,55 +5,61 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Koning2026Axioms"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of N. W. Koning, "Axioms for validity: from tests, e-values and p-values to
+    decisions" (arXiv:2605.28429v7), on top of LMLExplore and through it LML, Tau Ceti and
+    Mathlib: the axiomatic characterizations of validity at data-dependent levels, of e-validity
+    and of p-validity, the expected-loss representation of validity in arbitrary decision
+    problems, supported decisions and closure, the e-closure principle and e-measures, distinct
+    non-rejections, the averaging characterization and conditionality. Phase 1: sorry-ed headline
+    statements with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Koning2026Axioms"
+  blueprint: "https://RemyDegenne.github.io/Koning2026Axioms/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Axioms for validity: from tests, e-values and p-values to decisions"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Nick W. Koning"
+    id: "arXiv:2605.28429v7; citations use the numbering of v7"
+    type: "preprint"
+    location: "Theorems 1-6, Corollaries 1-5 and Propositions 1-9; examples and remarks are not formalized"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v7 is in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author of the paper. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62A01"   # Foundations and philosophical topics in statistics
+    - "62C05"   # General considerations in statistical decision theory
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-12): 20 headline results stated with sorry, one file each in
+    Koning2026Axioms/Kon2026b/, listed in alignment.statements with their blueprint labels;
+    the notions of validity and their axioms are in Kon2026b/Defs.lean.
+  sorry_count: 20
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +71,15 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2605.28429v7 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-12; the user chose agent review. The check found no error in the
+    paper. Comparator checks that the project proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Koning2026Axioms"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +87,118 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "thm:characterizing — Theorem 1"
+      lean: "Koning2026Axioms.theorem_1"
+      module: "Koning2026Axioms.Kon2026b.Theorem1"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+    - source: "cor:composite — Corollary 1"
+      lean: "Koning2026Axioms.corollary_1"
+      module: "Koning2026Axioms.Kon2026b.Corollary1"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+    - source: "thm:e-value — Theorem 2"
+      lean: "Koning2026Axioms.theorem_2"
+      module: "Koning2026Axioms.Kon2026b.Theorem2"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+    - source: "thm:p-value — Theorem 3"
+      lean: "Koning2026Axioms.theorem_3"
+      module: "Koning2026Axioms.Kon2026b.Theorem3"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Monotonicity and comonotone aggregation on the probability space; validity is membership of the law."
+    - source: "prp:invalid-mixture — Proposition 1"
+      lean: "Koning2026Axioms.proposition_1"
+      module: "Koning2026Axioms.Kon2026b.Proposition1"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+    - source: "thm:expected-loss — Theorem 4"
+      lean: "Koning2026Axioms.theorem_4"
+      module: "Koning2026Axioms.Kon2026b.Theorem4"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Independent selection as closure under kernel mixtures."
+    - source: "thm:optimal — Theorem 5"
+      lean: "Koning2026Axioms.theorem_5"
+      module: "Koning2026Axioms.Kon2026b.Theorem5"
+      status: "stated"
+      relation: "narrowMatch"
+      note: "Nonnegative utilities, where the paper allows [-∞, ∞]."
+    - source: "cor:recovered-calibration — Corollary 2"
+      lean: "Koning2026Axioms.corollary_2"
+      module: "Koning2026Axioms.Kon2026b.Corollary2"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Assumes the expected-loss representation instead of the axioms."
+    - source: "cor:losses-composite — Corollary 3"
+      lean: "Koning2026Axioms.corollary_3"
+      module: "Koning2026Axioms.Kon2026b.Corollary3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Any measurable decision space, where the paper has rejection sets."
+    - source: "prp:distinct-non-rejections — Proposition 7"
+      lean: "Koning2026Axioms.proposition_7"
+      module: "Koning2026Axioms.Kon2026b.Proposition7"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+    - source: "prp:power — Proposition 8"
+      lean: "Koning2026Axioms.proposition_8"
+      module: "Koning2026Axioms.Kon2026b.Proposition8"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Assumes the loss of Proposition 7 instead of the axioms."
+    - source: "prp:supported — Proposition 2"
+      lean: "Koning2026Axioms.proposition_2"
+      module: "Koning2026Axioms.Kon2026b.Proposition2"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "prp:least-supporting — Proposition 3"
+      lean: "Koning2026Axioms.proposition_3"
+      module: "Koning2026Axioms.Kon2026b.Proposition3"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Evidence in a complete lattice; the measurability of e_C is not needed."
+    - source: "prp:optimal-evidence — Proposition 4"
+      lean: "Koning2026Axioms.proposition_4"
+      module: "Koning2026Axioms.Kon2026b.Proposition4"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prp:closure — Proposition 5"
+      lean: "Koning2026Axioms.proposition_5"
+      module: "Koning2026Axioms.Kon2026b.Proposition5"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:e-closure — Corollary 4"
+      lean: "Koning2026Axioms.corollary_4"
+      module: "Koning2026Axioms.Kon2026b.Corollary4"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Arbitrary losses of rejection sets; selections measurable as maps to a finite set."
+    - source: "cor:e-measure — Corollary 5"
+      lean: "Koning2026Axioms.corollary_5"
+      module: "Koning2026Axioms.Kon2026b.Corollary5"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "prp:antitone — Proposition 6"
+      lean: "Koning2026Axioms.proposition_6"
+      module: "Koning2026Axioms.Kon2026b.Proposition6"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:numerical-maximality — Theorem 6"
+      lean: "Koning2026Axioms.theorem_6"
+      module: "Koning2026Axioms.Kon2026b.Theorem6"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Notions of validity on all probability spaces in Type."
+    - source: "prp:conditionality — Proposition 9"
+      lean: "Koning2026Axioms.proposition_9"
+      module: "Koning2026Axioms.Kon2026b.Proposition9"
+      status: "stated"
+      relation: "closeMatch"
+      note: "The converse assumes the space carries an independent binary index, where the paper enlarges the space."

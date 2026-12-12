@@ -1,0 +1,298 @@
+\section{Proof for an arbitrary decision space} \label{sec:proof_arbitrary_calibration}
+
+		We use two lemmas, stated and proved after the main proof: the first fixes a common normalization on finite sets, and the second extends the resulting criterion to arbitrary laws.
+		Throughout, a binary law may also be a point mass, and we use the convention $0\cdot\infty=0$.
+
+		\begin{proof}[Proof of Theorem~\ref{thm:expected_loss}]
+			Assume first that Axioms \ref{axiom:evalue_distribution}, \ref{axiom:evalue_mixing} and \ref{axiom:stability_of_invalidity} hold.
+			By law invariance, let $\V$ denote the set of valid laws on $(\D, \A)$.
+			Our goal is to show that there exists some measurable $L : \D \to [0, \infty]$ such that for every law $\mu$,
+			\begin{align*}
+				\mu \in \V \iff \int L\,d\mu \leq 1.
+			\end{align*}
+
+			For any candidate $L$, Lemma~\ref{lem:arbitrary_binary_decomposition} states that we can express every law $\mu$ as a mixture of binary laws that agree with it on whether the expected-loss bound holds.
+			By Axiom~\ref{axiom:evalue_mixing}, it therefore suffices to establish the representation for binary laws.
+			This reduces the proof to showing that there exists a measurable $L:\D\to[0,\infty]$ such that, for every $d,d'\in\D$ and $q\in[0,1]$,
+			\begin{align*}
+				(1 - q) \mu_d + q \mu_{d'} \in \V
+					\iff (1-q) L(d) + q L(d') \leq 1.
+			\end{align*}
+			
+			The strategy in the remainder is to use Lemma~\ref{lem:arbitrary_finite_geometry} to establish the existence of a function that characterizes validity on a finite decision set by an expected-value bound.
+			We will show that the functions obtained on different finite sets agree on the decisions they share, so that they define one function on $\D$.
+			The lemma requires two constant laws, one valid and one invalid, that have a valid mixture with both weights positive.
+			We first suppose such a mixture exists and then treat the case where none exists.
+
+			\noindent\emph{Case 1.}
+			To be able to apply Lemma~\ref{lem:arbitrary_finite_geometry}, suppose that there exist $a,b\in\D$ and $r\in(0,1)$ such that $\mu_a\in\V$, $\mu_b\notin\V$ and $(1-r)\mu_a+r\mu_b\in\V$.
+			Fix such $a,b,r$ throughout this case.
+
+			On each finite set containing $a,b$, the lemma will give a unique representation with value $0$ at $a$.
+			These representations may assign negative values, so we will first use them to define a function $g$ and then obtain a nonnegative $L$.
+
+			The lemma's convexity assumptions follow from independent selection.
+			Fix a finite set of decisions $d_1,\ldots,d_n$ containing $a,b$.
+			A probability vector $p\in\Delta_n$ specifies the law $\sum_i p_i\mu_{d_i}$.
+			Mixing these laws mixes their probability vectors.
+			Thus, by Axiom~\ref{axiom:evalue_mixing}, the vectors producing valid laws form a convex set, as do those producing invalid laws.
+
+			The set of vectors producing valid laws is also closed, by Axiom~\ref{axiom:stability_of_invalidity}.
+			To see this, suppose $p^{(k)}$ converges to $p$, each law $\sum_i p_i^{(k)}\mu_{d_i}$ is valid, and, for the sake of contradiction, $\mu=\sum_i p_i\mu_{d_i}$ is invalid.
+			The axiom supplies $q\in(0,1)$ such that $(1-q)\mu+q\nu$ is invalid for every law $\nu$.
+			For all sufficiently large $k$, every coordinate satisfies $p_i^{(k)}\ge(1-q)p_i$, so
+			\begin{align*}
+				p^{(k)}=(1-q)p+q r^{(k)},\qquad
+				r^{(k)}=\frac{p^{(k)}-(1-q)p}{q}\in\Delta_n.
+			\end{align*}
+			The law corresponding to $p^{(k)}$ would therefore be invalid, which is a contradiction.
+			Lemma~\ref{lem:arbitrary_finite_geometry} therefore gives the claimed unique representation on this finite set.
+
+			These representations give one function $g$ satisfying the validity criterion for every binary law.
+			For each $d\in\D$, define $g(d)$ to be the value assigned to $d$ by Lemma~\ref{lem:arbitrary_finite_geometry} on $\{a,b,d\}$, with value $0$ at $a$.
+			To check a binary law on $\{d,d'\}$, apply the lemma to $\{a,b,d,d'\}$, again with value $0$ at $a$.
+			Setting the probabilities of the other decisions to zero restricts this representation to $\{a,b,d\}$ or $\{a,b,d'\}$.
+			By uniqueness, the values assigned to $d,d'$ are $g(d),g(d')$, so the binary law is valid exactly when its expected value of $g$ is at most $1$.
+
+			The same argument gives the criterion for every finite law.
+			Applying the lemma to any finite decision set together with $a,b$ and restricting to each triple gives
+			\begin{align}\label{eq:arbitrary_finite_calibration}
+				\sum_{i=1}^n p_i\mu_{d_i}\in\V
+				\quad\Longleftrightarrow\quad
+				\sum_{i=1}^n p_i g(d_i)\le1.
+			\end{align}
+			Here $g:\D\to\bR\cup\{\infty\}$, $g(a)=0$, and $g(b)\in(1,\infty)$.
+
+			The function $g$ is measurable because each set $\{d:g(d)\le z\}$ can be described by validity of a particular binary law.
+			For fixed $c\in\D$ and $p\in[0,1]$, consider the laws $p\mu_d+(1-p)\mu_c$ as $d$ varies.
+			Reporting $d$ with probability $p$ and $c$ otherwise, using a common uniform variable, realizes these laws as a jointly measurable family.
+			Footnote~\ref{fn:validity_measurability} therefore makes the set $\{d:p\mu_d+(1-p)\mu_c\in\V\}$ measurable.
+			By \eqref{eq:arbitrary_binary_thresholds}, each set $\{d:g(d)\le z\}$, for $z\in\bR$, has this form.
+
+			To obtain a nonnegative function $L$, we first show that $g$ has a finite lower bound.
+			Recall that $b$ is the fixed invalid reference decision.
+			Its score satisfies $g(b)>1$, while validity of $(1-r)\mu_a+r\mu_b$ and $g(a)=0$ give $r\,g(b)\le1$, so $g(b)$ is finite.
+			Axiom~\ref{axiom:stability_of_invalidity}, applied at $\mu_b$, supplies one $p\in(0,1)$, independent of $d$, such that $(1-p)\mu_b+p\mu_d$ is invalid for every $d$.
+			By \eqref{eq:arbitrary_finite_calibration},
+			\begin{align*}
+				(1-p)g(b)+p\,g(d)>1,\qquad
+				g(d)>\frac{1-(1-p)g(b)}{p}\quad(d\in\D).
+			\end{align*}
+			The right-hand side is finite and independent of $d$, giving a uniform lower bound on $g$.
+			Consequently $m_*:=\inf_{d\in\D}g(d)$ is finite and, since $g(a)=0$, at most zero.
+			Define
+			\begin{align*}
+				L(d)=\frac{g(d)-m_*}{1-m_*}\in[0,\infty].
+			\end{align*}
+			Since $\sum_i p_i=1$, we have $\sum_i p_i L(d_i)\le1$ if and only if $\sum_i p_i g(d_i)\le1$.
+			Thus $L$ is measurable, nonnegative and gives the required representation for binary laws.
+
+			\noindent\emph{Case 2.}
+			Now suppose every mixture of a valid constant law and an invalid constant law is invalid whenever both receive positive weight.
+			By independent selection and this assumption, a binary law is valid exactly when every point mass entering it with positive weight is valid.
+			Put $C=\{d\in\D:\mu_d\in\V\}$ and define
+			\begin{align*}
+				L(d)=
+				\begin{cases}
+					0,&d\in C,\\
+					\infty,&d\notin C.
+				\end{cases}
+			\end{align*}
+			The set $C$, and hence $L$, is measurable by footnote~\ref{fn:validity_measurability}, applied to the family of constant variables $\e_d\equiv d$.
+			For a binary law $\eta$, the integral $\int L\,d\eta$ is $0$ when $\eta$ is valid and $\infty$ otherwise.
+			This gives the required representation in this case as well.
+
+			In both cases, we have obtained a measurable, nonnegative $L$ satisfying the validity criterion for every binary law.
+			The initial reduction therefore gives the criterion for every law and completes the forward implication.
+
+			\noindent\emph{Uniqueness.}
+			Suppose $0<q_{\delta_0}<1$ for some decision variable $\delta_0$.
+			Since every valid decision variable has $q_\delta=1$, the law $\mu_{\delta_0}$ is invalid.
+			In Case 2, validity means concentration on $C$, so every mixture giving positive weight to an invalid law is invalid.
+			This would give $q_{\delta_0}=0$, a contradiction.
+			Hence Case 1 applies, where the constructed loss $L=(g-m_*)/(1-m_*)$ has $\inf L=0$.
+			Let $L'$ be any other nonnegative representing loss with $\inf L'=0$.
+			The valid mixture $(1-r)\mu_a+r\mu_b$ and invalidity of $\mu_b$ give $L(a)<1<L(b)<\infty$ and $L'(a)<1<L'(b)<\infty$.
+			On each triple $\{a,b,d\}$, the scores $(L-L(a))/(1-L(a))$ and $(L'-L'(a))/(1-L'(a))$ represent the same valid laws and are zero at $a$.
+			Lemma~\ref{lem:arbitrary_finite_geometry} therefore gives
+			\begin{align*}
+				\frac{L(d)-L(a)}{1-L(a)}
+				=\frac{L'(d)-L'(a)}{1-L'(a)}
+				\qquad(d\in\D).
+			\end{align*}
+			Thus $L'=1+c(L-1)$ with $c=(1-L'(a))/(1-L(a))>0$.
+			Taking infima gives $0=1-c$, so $L'=L$.
+
+			\noindent\emph{Converse.}
+			Suppose validity is given by $\int L\,d\mu\le1$ for a measurable $L:\D\to[0,\infty]$.
+			Law invariance is immediate.
+
+			Both parts of the independent selection axiom follow because the expectation of $L$ under a mixture is the average of its expectations under the component laws.
+			For a jointly measurable family $(\e_t)_{t\in T}$ and an independent index $\widetilde t$ with law $\pi$, Tonelli gives
+			\begin{align*}
+				\Ex[L(\e_{\widetilde t})]
+				=\int_T\Ex[L(\e_t)]\,\pi(dt),
+			\end{align*}
+			with a measurable integrand.
+			This also makes $\{t\in T:\e_t\textnormal{ is valid}\}$ measurable, as required in footnote~\ref{fn:validity_measurability}.
+
+			Nonnegativity of $L$ gives Axiom~\ref{axiom:stability_of_invalidity}.
+			For an invalid law $\mu$, choose $p\in(0,1)$ with $(1-p)\int L\,d\mu>1$, which is also possible when the integral is infinite.
+			For every probability law $\nu$, nonnegativity gives
+			\begin{align*}
+				\int L\,d\bigl((1-p)\mu+p\nu\bigr)
+				\ge(1-p)\int L\,d\mu>1.
+			\end{align*}
+		\end{proof}
+
+		\begin{lemma}[Finite score representation]\label{lem:arbitrary_finite_geometry}
+			Let $\Delta_n$ be the probability simplex with vertices $e_1,\ldots,e_n$.
+			Suppose $\V\subseteq\Delta_n$ is closed and both $\V$ and $\Delta_n\setminus\V$ are convex.
+			Fix vertices $e_a\in\V$ and $e_b\notin\V$ such that $(1-r)e_a+re_b\in\V$ for some $r\in(0,1)$.
+			Then there is a unique vector $g\in(\bR\cup\{\infty\})^n$ with $g_a=0$ such that, for every $p\in\Delta_n$,
+			\begin{align*}
+				p\in\V
+				\quad\Longleftrightarrow\quad
+				\sum_{i=1}^n p_i g_i\le1.
+			\end{align*}
+		\end{lemma}
+
+		\begin{proof}[Proof of Lemma~\ref{lem:arbitrary_finite_geometry}]
+			We first identify where validity is possible.
+			Let $J$ list the indices receiving positive weight in any valid vector and $F$ be the simplex supported on $J$:
+			\begin{align*}
+				J=\{i:p_i>0\text{ for some }p\in\V\},\qquad
+				F=\{p\in\Delta_n:p_i=0\text{ for }i\notin J\}.
+			\end{align*}
+			Points outside $F$ are invalid, since $\V\subseteq F$.
+			Both valid and invalid points occur in $F$: $e_a\in\V$, while $e_b\in F\setminus\V$ because $(1-r)e_a+re_b\in\V$ has positive $b$-th coordinate, so $b\in J$.
+
+			We seek an affine function whose value determines validity on $F$.
+			Its vertex values will supply the scores, since an affine function averages those values.
+			Convexity of both sets lets us apply the separating hyperplane theorem: there are a nonconstant affine function $\ell$ on the affine hull of $F$ and a threshold $t$ with $\ell\le t$ on $\V$ and $\ell\ge t$ on $F\setminus\V$.
+
+			We show that points in $F$ with $\ell=t$ are valid by approaching them from $\ell<t$, where validity is guaranteed.
+			For this we need a vertex $e_j$ of $F$ with $\ell(e_j)<t$.
+			To find one, form a valid average using every index in $J$: choose $p^{(i)}\in\V$ with $p^{(i)}_i>0$ for each $i\in J$.
+			Their average $u$ belongs to $\V$ by convexity and has $u_i>0$ for every $i\in J$.
+			If all vertex values were at least $t$, then $\ell(u)=\sum_{i\in J}u_i\ell(e_i)\le t$ would force them all to equal $t$, contradicting nonconstancy.
+			Thus such an $e_j$ exists, and for $p\in F$ with $\ell(p)=t$, the vectors $(1-s)p+se_j$ have $\ell<t$ and converge to $p$ as $s\downarrow0$.
+			Closedness gives
+			\begin{align*}
+				\V=\{p\in F:\ell(p)\le t\}.
+			\end{align*}
+
+			We now normalize the score of $e_a$ to $0$ and the threshold to $1$.
+			We have $\ell(e_a)<t$: invalidity of $e_b$ gives $\ell(e_b)>t$, and validity of $(1-r)e_a+re_b$ gives $(1-r)\ell(e_a)+r\ell(e_b)\le t$.
+			Define
+			\begin{align*}
+				g_i=
+				\begin{cases}
+					\dfrac{\ell(e_i)-\ell(e_a)}{t-\ell(e_a)},&i\in J,\\[4pt]
+					\infty,&i\notin J.
+				\end{cases}
+			\end{align*}
+			Then $g_a=0$, and for $p\in F$ affinity gives
+			\begin{align*}
+				\sum_i p_i g_i=\frac{\ell(p)-\ell(e_a)}{t-\ell(e_a)}\le1
+				\quad\Longleftrightarrow\quad \ell(p)\le t.
+			\end{align*}
+			If $p\notin F$, some $p_i>0$ has $i\notin J$; assigning $g_i=\infty$ makes $\sum_i p_i g_i=\infty>1$.
+
+			For uniqueness, first recover $g_b$ from $\V$.
+			Any representing score with $g_a=0$ satisfies $1<g_b\le1/r<\infty$, since $e_b$ is invalid and $(1-r)e_a+re_b$ is valid.
+			The vector $(1-q)e_a+qe_b$ is valid exactly when $qg_b\le1$, so
+			\begin{align*}
+				g_b=\frac{1}{\max\{q\in[0,1]:(1-q)e_a+qe_b\in\V\}}.
+			\end{align*}
+			The maximum exists by closedness.
+
+			We recover every remaining $g_i$ by testing $g_i\le z$ for each real $z$.
+			Choose mixture weights so that the score would equal $1$ if $g_i=z$.
+			Mix $e_i$ with $e_a$ for $z\ge1$; for $z<1$, mix with $e_b$, taking $p_z=(g_b-1)/(g_b-z)$ so that $(1-p_z)g_b+p_z z=1$.
+			Thus
+			\begin{align}\label{eq:arbitrary_binary_thresholds}
+				g_i\le z
+				\quad\Longleftrightarrow\quad
+				\begin{cases}
+					(1-z^{-1})e_a+z^{-1}e_i\in\V,&z\ge1,\\[2pt]
+					(1-p_z)e_b+p_z e_i\in\V,&z<1,
+				\end{cases}.
+			\end{align}
+			Thus $\V$ uniquely determines every coefficient, including infinite ones.
+		\end{proof}
+
+		\begin{lemma}[Binary decomposition]\label{lem:arbitrary_binary_decomposition}
+			Let $(\D,\A)$ be a measurable space, $L:\D\to[0,\infty]$ measurable, and $\mu$ a probability law.
+			Then $\mu$ is a mixture of binary laws $\eta$ satisfying
+			\begin{align*}
+				\int L\,d\eta\leq1
+				\quad\Longleftrightarrow\quad
+				\int L\,d\mu\leq1.
+			\end{align*}
+			The mixture can be realized by a jointly measurable family and an independent random index, without additional assumptions on $(\D,\A)$.
+		\end{lemma}
+
+		\begin{proof}[Proof of Lemma~\ref{lem:arbitrary_binary_decomposition}]
+			First let $m=\int L\,d\mu<\infty$.
+			Put
+			\begin{align*}
+				D_-=\{L<m\},\qquad D_+=\{m<L<\infty\},\qquad D_0=\{L=m\},
+			\end{align*}
+			and let $\mu_{D_-},\mu_{D_+},\mu_{D_0}$ denote the restrictions of $\mu$.
+			Since $\mu(L=\infty)=0$, the expected deficit and excess agree:
+			\begin{align*}
+				K=\int_{D_-}(m-L)\,d\mu=\int_{D_+}(L-m)\,d\mu<\infty.
+			\end{align*}
+			We will decompose $\mu$ into binary laws with expected loss $m$, so that the expected-loss bound of $1$ holds for each component exactly when it holds for $\mu$.
+
+			Suppose $K=0$.
+			Then $\mu(D_0)=1$.
+			This means we can decompose $\mu$ into a mixture of the point masses $\mu_z$, $z\in D_0$, with mixing measure $\mu$ itself.
+			Indeed, for every $B\in\A$, the probability assigned by this mixture is
+			\begin{align*}
+				\int_{D_0}\mu_z(B)\,\mu(dz)=\mu(B\cap D_0)=\mu(B),
+			\end{align*}
+			so the mixture equals $\mu$.
+			Each point mass is a binary law with the required expected loss $L(z)=m$.
+
+			Now suppose $K>0$.
+			For every pair $(x,y)\in D_-\times D_+$, the losses $L(x)$ and $L(y)$ lie on opposite sides of $m$, so we can construct a binary law $\eta_{x,y}$ on these two points with expected loss $m$.
+			Let $q(x,y)$ be its probability of returning $x$, with the remaining probability assigned to $y$.
+			Solving $q(x,y)L(x)+(1-q(x,y))L(y)=m$ gives
+			\begin{align*}
+				q(x,y)&=\frac{L(y)-m}{L(y)-L(x)},& \eta_{x,y}&=q(x,y)\mu_x+(1-q(x,y))\mu_y.
+			\end{align*}
+
+			We now choose a measure $\Lambda$ on $D_-\times D_+$ to weight these laws so that they reproduce $\mu_{D_-}+\mu_{D_+}$.
+			Weighting $\mu_{D_-}(dx)\mu_{D_+}(dy)$ by $L(y)-L(x)$ cancels the denominators in $q$ and $1-q$.
+			Integrating the remaining numerators over $y$ and $x$, respectively, gives $K$, so we divide by $K$ and define
+			\begin{align*}
+				\Lambda(dx,dy)=\frac{L(y)-L(x)}K\,\mu_{D_-}(dx)\mu_{D_+}(dy).
+			\end{align*}
+			Indeed, for every $B\in\A$, the $x$ and $y$ outcomes contribute exactly $\mu_{D_-}(B)$ and $\mu_{D_+}(B)$:
+			\begin{align*}
+				\int_{D_-\times D_+}q(x,y)\mu_x(B)\,d\Lambda &=\frac{\int_{D_+}(L-m)\,d\mu}{K}\,\mu_{D_-}(B)=\mu_{D_-}(B),\\
+				\int_{D_-\times D_+}(1-q(x,y))\mu_y(B)\,d\Lambda &=\frac{\int_{D_-}(m-L)\,d\mu}{K}\,\mu_{D_+}(B)=\mu_{D_+}(B).
+			\end{align*}
+			This recovers $\mu$ on $D_-\cup D_+$, leaving its restriction to $D_0$.
+			Taking $B=\D$ and adding the two identities gives $\Lambda(D_-\times D_+)=1-\mu(D_0)$.
+			Adding the point masses on $D_0$ with mixing measure $\mu_{D_0}$ supplies the remaining weight $\mu(D_0)$ and yields the probability mixture
+			\begin{align*}
+				\mu=\int_{D_-\times D_+}\eta_{x,y}\,\Lambda(dx,dy) +\int_{D_0}\mu_z\,\mu(dz).
+			\end{align*}
+			In both cases, every component has expected loss $m$, proving the required equivalence.
+
+			To realize these mixtures measurably, let a random index $I$ identify the component law, and let $W\sim\operatorname{Unif}[0,1]$, independent of $I$, determine the outcome within that component.
+			The law of $I$ is the mixing distribution just constructed: $\mu_{D_0}$ on $D_0$ if $K=0$; if $K>0$, it assigns measure $\Lambda$ to $D_-\times D_+$ and $\mu_{D_0}$ to $D_0$, regarded as disjoint sets of indices.
+			For $w\in[0,1]$, define $X_z(w)=z$ at a point-mass index $z\in D_0$; at a pair index $(x,y)\in D_-\times D_+$ when $K>0$, define $X_{(x,y)}(w)=x$ if $w\le q(x,y)$, and $y$ otherwise.
+			These formulas are jointly measurable in the index and $w$, since the coordinate maps and $q$ are measurable.
+			For each fixed index $i$, $X_i(W)$ has the prescribed component law.
+			Since $I$ has the mixing distribution and is independent of $W$, $X_I(W)$ has law $\mu$.
+
+			Finally, when $\int L\,d\mu=\infty$, it suffices that every binary component have expected loss greater than $1$.
+			To use the finite-mean construction, truncate $L$ at a finite $M$ with $m_M:=\int(L\wedge M)\,d\mu>1$; such an $M$ exists by monotone convergence.
+			Applying that construction to $L\wedge M$ decomposes the same law $\mu$ into binary laws with expected truncated loss $m_M$.
+			Since $L\ge L\wedge M$, their expected losses are at least $m_M>1$, as required.
+		\end{proof}
+

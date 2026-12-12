@@ -3,22 +3,41 @@
 Machine-checkable verification, with comparator (Lean's `lake comparator`, formerly
 [leanprover/comparator](https://github.com/leanprover/comparator)),
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
-without having to read or trust the Lean development in `PaperLib/`.
+without having to read or trust the Lean development in `Koning2026Axioms/`.
 
-**Status.** <Which challenges are proved, when `scripts/comparator-verify.sh` last passed and how
-(`--insecure` or sandboxed).>
+**Status.** Phase 1 (2026-12-12): every challenge is generated and compiles; none is proved yet,
+and `scripts/comparator-verify.sh` has not been run.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.
 
 ## The trust story
 
-For each headline theorem `PaperLib.<name>` there is a challenge file `Challenge_<name>.lean` and a
+For each headline theorem `Koning2026Axioms.<name>` there is a challenge file `Challenge_<name>.lean` and a
 config `<name>.json`; the list is `targets.txt`:
 
 | paper result | challenge(s) |
 |---|---|
-| Theorem 1 (<what it says>) | `<name>` |
+| Theorem1 | `theorem_1` |
+| Corollary1 | `corollary_1` |
+| Theorem2 | `theorem_2` |
+| Theorem3 | `theorem_3` |
+| Proposition1 | `proposition_1` |
+| Theorem4 | `theorem_4` |
+| Theorem5 | `theorem_5` |
+| Corollary2 | `corollary_2` |
+| Corollary3 | `corollary_3` |
+| Proposition7 | `proposition_7` |
+| Proposition8 | `proposition_8` |
+| Proposition2 | `proposition_2` |
+| Proposition3 | `proposition_3` |
+| Proposition4 | `proposition_4` |
+| Proposition5 | `proposition_5` |
+| Corollary4 | `corollary_4` |
+| Corollary5 | `corollary_5` |
+| Proposition6 | `proposition_6` |
+| Theorem6 | `theorem_6` |
+| Proposition9 | `proposition_9` |
 
 Each challenge states the theorem with `sorry`, with every definition of the project that the
 statement rests on copied verbatim from its source by

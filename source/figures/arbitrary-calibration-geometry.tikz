@@ -1,0 +1,126 @@
+% Geometric proof sketch: independent selection and stability of invalidity.
+% Same typography, colors and edge conventions as Figures 1--3.
+% Cartesian coordinates embed an equilateral probability simplex.
+\begingroup
+\definecolor{e5Valid}{HTML}{126B60}
+\definecolor{e5ValidFill}{HTML}{DDEDE7}
+\definecolor{e5Invalid}{HTML}{B55332}
+\definecolor{e5InvalidFill}{HTML}{F7E3D9}
+\definecolor{e5Cap}{HTML}{DDA78E}
+\definecolor{e5Gray}{HTML}{65707A}
+\def\eFiveH{0.866025404}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\fontsize{12}{14}\selectfont,
+  line cap=round,line join=round,
+  vertex/.style={inner sep=2pt},
+  e5 point/.style={circle,inner sep=0pt,minimum size=3.7pt},
+  region/.style={font=\fontsize{10}{12}\selectfont,inner sep=0pt},
+  small label/.style={font=\fontsize{11}{13}\selectfont,inner sep=1pt}
+]
+\node at (1.75,3.88) {(a) \ref{axiom:evalue_mixing} Independent selection};
+\node at (5.95,3.88) {(b) \ref{axiom:stability_of_invalidity}};
+\node at (10.15,3.88) {(c) Boundary};
+\node at (14.35,3.88) {(d) Uniform in $a$};
+
+\foreach \panel/\offset in {1/0,2/4.2,3/8.4}{
+  \begin{scope}[shift={(\offset,0)},x=3.5cm,y=3.5cm]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (1,0);
+    \coordinate (C) at (.5,\eFiveH);
+    \coordinate (U) at (.25,{.5*\eFiveH});
+    \coordinate (V) at (.5,0);
+
+    \fill[e5InvalidFill] (A)--(B)--(C)--cycle;
+    \fill[e5ValidFill] (A)--(V)--(U)--cycle;
+    \draw[e5Valid,line width=1.5pt] (A)--(V);
+    \draw[e5Invalid,line width=1.5pt] (V)--(B)--(C);
+    \draw[e5Valid,line width=1.5pt] (A)--(U);
+    \draw[e5Invalid,line width=1.5pt] (U)--(C);
+
+    \draw[e5Gray,line width=1pt,dash pattern=on 2.4pt off 2pt] (U)--(V);
+    \node[e5 point,fill=e5Gray] at (U) {};
+    \node[e5 point,fill=e5Gray] at (V) {};
+
+    \ifnum\panel=1
+      \draw[e5Valid,line width=.85pt] (.10,.10)--(.35,.08);
+      \node[e5 point,fill=e5Valid] at (.10,.10) {};
+      \node[e5 point,fill=e5Valid] at (.35,.08) {};
+      \draw[e5Invalid,line width=.85pt] (.43,.21)--(.60,.57);
+      \node[e5 point,fill=e5Invalid] at (.43,.21) {};
+      \node[e5 point,fill=e5Invalid] at (.60,.57) {};
+      \node[region,text=e5Valid] at (.265,.18) {Valid};
+      \node[region,text=e5Invalid] at (.65,.30) {Invalid};
+    \fi
+
+    \ifnum\panel=2
+      % mu=.2 delta_a+.3 delta_b+.5 delta_c, q=.25.
+      \coordinate (M) at (.55,{.5*\eFiveH});
+      \coordinate (KA) at (.4125,{.375*\eFiveH});
+      \coordinate (KB) at (.6625,{.375*\eFiveH});
+      \coordinate (KC) at (.5375,{.625*\eFiveH});
+      \foreach \P in {A,B,C}{
+        \draw[e5Gray!45,line width=.55pt,dash pattern=on 2pt off 2pt] (M)--(\P);
+      }
+      \filldraw[fill=e5Cap,draw=e5Invalid,line width=1.2pt] (KA)--(KB)--(KC)--cycle;
+      \foreach \P in {KA,KB,KC}{\node[e5 point,fill=e5Invalid,minimum size=2.6pt] at (\P) {};}
+      \node[e5 point,fill=e5Invalid] at (M) {};
+      \node[small label,below left=1pt,text=e5Invalid] at (M) {$\mu$};
+      \node[small label,text=e5Invalid,below right=3pt] at (KB) {$q$};
+    \fi
+
+    \ifnum\panel=3
+      % Hypothetically invalid boundary law; p=.35 illustrates any p>0.
+      \coordinate (M) at (.375,{.25*\eFiveH});
+      \coordinate (KA) at (.24375,{.1625*\eFiveH});
+      \coordinate (KB) at (.59375,{.1625*\eFiveH});
+      \coordinate (KC) at (.41875,{.5125*\eFiveH});
+      \fill[e5Cap,opacity=.45] (KA)--(KB)--(KC)--cycle;
+      \draw[e5Invalid,line width=1.2pt] (KA)--(KB)--(KC)--cycle;
+      % A strictly valid law INSIDE the claimed-invalid copy.
+      \coordinate (W) at (.309375,{.20625*\eFiveH});
+      \draw[e5Gray!50,line width=.55pt,dash pattern=on 2pt off 2pt] (A)--(M);
+      \node[e5 point,fill=e5Valid,draw=white,line width=.4pt,minimum size=4.4pt] at (W) {};
+      \node[e5 point,fill=e5Invalid] at (M) {};
+      \node[small label,above right=3pt,text=e5Invalid] at (M) {$\mu$};
+    \fi
+
+    \node[vertex,below=4pt] at (A) {$\mu_a$};
+    \node[vertex,below=4pt] at (B) {$\mu_b$};
+    \node[vertex,above=4pt] at (C) {$\mu_c$};
+  \end{scope}
+}
+% (d) A family of simplices over {N,b,c}, with b=0 and c=1/2 fixed.
+% For the counterexample E[e]>=1, the valid boundaries for N=2,4,8
+% approach the b--c edge. The red caps are hypothetical E5 requirements:
+% a single pair p_b=.15, p_c=.2 is drawn for every N, and is crossed.
+% These are different restrictions of validity, not boundaries of one set.
+\begin{scope}[shift={(12.6,0)},x=3.5cm,y=3.5cm]
+  \coordinate (B) at (1,0);
+  \coordinate (N) at (0,0);
+  \coordinate (C) at (.5,\eFiveH);
+  \coordinate (CB) at (.6,{.8*\eFiveH});
+  \coordinate (CD) at (.4,{.8*\eFiveH});
+  \coordinate (BC) at (.925,{.15*\eFiveH});
+  \coordinate (BD) at (.85,0);
+  \draw[e5Gray!65,line width=1.1pt] (B)--(N)--(C)--cycle;
+  \filldraw[fill=e5Cap,draw=e5Invalid,line width=1.2pt]
+    (CB)--(CD)--(C)--cycle;
+  \filldraw[fill=e5Cap,draw=e5Invalid,line width=1.2pt]
+    (B)--(BD)--(BC)--cycle;
+  \draw[e5Invalid,line width=1.5pt] (B)--(C);
+  % Boundaries: N*mu(N)+(1/2)*mu(c)=1. Earlier restrictions are lighter.
+  \foreach \n/\tint in {2/50,4/75,8/100}{
+    \draw[e5Valid!\tint,line width=1pt,dash pattern=on 2.4pt off 2pt]
+      ({1-1/\n},0)--({.5*(1-1/(2*\n-1))},{\eFiveH*(1-1/(2*\n-1))});
+  }
+  \draw[->,e5Valid,line width=.9pt] (.43,.27)--(.75,.36);
+  \node[small label,text=e5Valid] at (.265,.11) {$a\to\infty$};
+  % A valid law (1-1/8)delta_b+(1/8)delta_N inside the fixed b-cap.
+  \node[e5 point,fill=e5Valid,draw=white,line width=.4pt,minimum size=4.4pt]
+    at (.875,0) {};
+  \node[vertex,below=4pt] at (B) {$\mu_b$};
+  \node[vertex,below=4pt] at (N) {$\mu_a$};
+  \node[vertex,above=4pt] at (C) {$\mu_c$};
+\end{scope}
+\end{tikzpicture}
+\endgroup

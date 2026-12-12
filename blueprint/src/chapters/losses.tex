@@ -1,0 +1,74 @@
+\chapter{Validity in arbitrary decision problems}
+\label{chap:losses}
+
+Sections 5 and 8 of \cite{Kon26b}.
+
+\begin{theorem}
+\label{thm:expected-loss}
+\lean{Koning2026Axioms.theorem_4}
+\leanok
+Independent selection and stability of invalidity characterize expected-loss bounds; the normalized loss is unique \cite[Theorem 4]{Kon26b}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:separation}
+Separation on the coefficient simplex of each finite set of decisions; stability bounds the score below; independent selection extends to all laws.
+\end{proof}
+
+\begin{theorem}
+\label{thm:optimal}
+\lean{Koning2026Axioms.theorem_5}
+\leanok
+Optimal decision variables from optimal e-variables, for nonnegative utilities \cite[Theorem 5]{Kon26b}.
+\end{theorem}
+
+\begin{proof}
+$\delta^*$ is valid as $L(\delta^*) \le e^*$; every valid $\delta$ gives the e-variable $L(\delta)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:recovered-calibration}
+\lean{Koning2026Axioms.corollary_2}
+\leanok
+Recovering calibration to classical testing \cite[Corollary 2]{Kon26b}.
+\end{corollary}
+
+\begin{proof}
+$\alpha(d) = 1/L(d)$, attained by mixing with $n$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:losses-composite}
+\lean{Koning2026Axioms.corollary_3}
+\leanok
+Expected-loss guarantees for every member of a hypothesis \cite[Corollary 3]{Kon26b}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:expected-loss}
+Theorem~\ref{thm:expected-loss} for every member.
+\end{proof}
+
+\begin{proposition}
+\label{prp:distinct-non-rejections}
+\lean{Koning2026Axioms.proposition_7}
+\leanok
+Distinct non-rejections \cite[Proposition 7]{Kon26b}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:expected-loss}
+Theorem~\ref{thm:expected-loss} and calibration on $\{n_\alpha, r_\alpha\}$.
+\end{proof}
+
+\begin{proposition}
+\label{prp:power}
+\lean{Koning2026Axioms.proposition_8}
+\leanok
+Power and non-rejections \cite[Proposition 8]{Kon26b}.
+\end{proposition}
+
+\begin{proof}
+An optimal evidence variable uses the non-rejection of smallest loss.
+\end{proof}
+

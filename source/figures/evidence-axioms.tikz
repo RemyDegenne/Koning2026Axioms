@@ -1,0 +1,108 @@
+% Input-ready figure. Requires amsmath, tikz, and the manuscript's \Ex macro.
+% The geometry illustrates 0 < a < b < 1. These two parameters control
+% the schematic locations of a and b, not the text of their labels.
+\begingroup%
+\definecolor{axiomValid}{HTML}{126B60}%
+\definecolor{axiomValidFill}{HTML}{DDEDE7}%
+\definecolor{axiomInvalid}{HTML}{B55332}%
+\definecolor{axiomInvalidFill}{HTML}{F7E3D9}%
+\definecolor{axiomUnknown}{HTML}{EDF0F2}%
+\definecolor{axiomGray}{HTML}{65707A}%
+\definecolor{axiomOutline}{HTML}{A7AFB5}%
+\def\axiomA{0.40}%
+\def\axiomB{0.66}%
+% The basis maps the probability coordinates (x,y) to an equilateral triangle.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\fontsize{12}{14}\selectfont,
+  line cap=round,line join=round,
+  axiom vertex/.style={font=\fontsize{12}{14}\selectfont,inner sep=2pt},
+  axiom title/.style={font=\fontsize{11}{13}\selectfont\bfseries,align=center},
+  axiom region/.style={font=\fontsize{10}{12}\selectfont,inner sep=0pt,align=center},
+  axiom cutoff/.style={circle,fill=axiomValid,draw=axiomValid,
+    inner sep=0pt,minimum size=4.2pt},
+  axiom invalid point/.style={circle,fill=axiomInvalid,draw=axiomInvalid,
+    inner sep=0pt,minimum size=3.6pt}
+]
+
+% Law invariance supplies the common representation used in all three panels.
+\node at (6.75,6.03) {\ref{axiom:evalue_distribution}: law invariance};
+\node at (6.75,5.50)
+  {$(1-x-y)\mu_n+x\mu_{r_a}+y\mu_{r_b},
+    \qquad x,y\ge0,\quad x+y\le1$};
+\draw[axiomOutline,line width=0.35pt] (-0.30,5.08)--(13.60,5.08);
+
+\node at (2.00,4.55) {(a) \ref{axiom:evalue_calibration} Binary calibration};
+\node at (6.75,4.55) {(b) \ref{axiom:evalue_mixing_valid} Valid mixtures};
+\node at (11.50,4.55) {(c) \ref{axiom:evalue_mixing_invalid} Invalid mixtures};
+
+\foreach \panel/\offset in {1/0.20,2/4.95,3/9.70}{
+  \begin{scope}[shift={(\offset,0.45)},x={(3.6cm,0cm)},y={(1.8cm,3.117691cm)}]
+    \coordinate (N) at (0,0);
+    \coordinate (R) at (1,0);
+    \coordinate (S) at (0,1);
+    \coordinate (A) at (\axiomA,0);
+    \coordinate (B) at (0,\axiomB);
+
+    % Binary calibration alone does not determine the interior or the rejection-only edge.
+    \fill[axiomUnknown] (N)--(R)--(S)--cycle;
+    \ifnum\panel=3
+      \fill[axiomInvalidFill] (A)--(R)--(S)--(B)--cycle;
+    \fi
+    \ifnum\panel>1
+      \fill[axiomValidFill] (N)--(A)--(B)--cycle;
+    \fi
+
+    % The two binary edges are calibrated in every panel.
+    \draw[axiomOutline,line width=1.5pt] (R)--(S);
+    \ifnum\panel=3
+      \draw[axiomInvalid,line width=1.5pt] (R)--(S);
+    \fi
+    \draw[axiomInvalid,line width=1.5pt] (A)--(R);
+    \draw[axiomInvalid,line width=1.5pt] (B)--(S);
+    \draw[axiomValid,line width=1.5pt] (N)--(A);
+    \draw[axiomValid,line width=1.5pt] (N)--(B);
+
+    % The segment between the exact binary tests is valid, including endpoints.
+    \ifnum\panel>1
+      \draw[axiomValid,line width=1.5pt] (A)--(B);
+      \node[axiom region,text=axiomValid] at (0.16,0.14) {Valid};
+    \fi
+    \ifnum\panel=2
+      % An example mixture of the two exactly calibrated binary laws.
+      \node[axiom cutoff,minimum size=3.6pt]
+        at ({0.55*\axiomA},{0.45*\axiomB}) {};
+    \fi
+    \ifnum\panel=3
+      % An example mixture of two classically invalid binary laws.
+      \draw[axiomInvalid,line width=0.65pt,dash pattern=on 2pt off 2pt]
+        (0.88,0)--(0,0.94);
+      \node[axiom invalid point] at (0.88,0) {};
+      \node[axiom invalid point] at (0,0.94) {};
+      \node[axiom invalid point] at (0.44,0.47) {};
+      \node[axiom region,text=axiomInvalid] at (0.50,0.18) {Invalid};
+    \fi
+
+    % Filled green cutoff markers indicate that equality is valid.
+    \node[axiom cutoff] at (A) {};
+    \node[axiom cutoff] at (B) {};
+    \node[text=axiomValid,below=3pt,inner sep=1pt] at (A) {$a$};
+    \node[text=axiomValid,left=3pt,inner sep=1pt] at (B) {$b$};
+    \node[axiom vertex,below left=2pt] at (N) {$\mu_n$};
+    \node[axiom vertex,below=3pt] at (R) {$\mu_{r_a}$};
+    \node[axiom vertex,above=4pt] at (S) {$\mu_{r_b}$};
+  \end{scope}
+}
+
+\node[align=center] at (2.00,-0.72)
+  {$\begin{gathered}
+     (x,0)\text{ valid}\iff x\le a\\[-1pt]
+     (0,y)\text{ valid}\iff y\le b
+   \end{gathered}$};
+\node at (6.75,-0.72)
+  {$\dfrac{x}{a}+\dfrac{y}{b}\le1\ \Longrightarrow\ \text{valid}$};
+\node at (11.50,-0.72)
+  {$\dfrac{x}{a}+\dfrac{y}{b}>1\ \Longrightarrow\ \text{invalid}$};
+
+\end{tikzpicture}%
+\endgroup%

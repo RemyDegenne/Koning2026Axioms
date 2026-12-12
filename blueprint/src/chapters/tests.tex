@@ -1,0 +1,29 @@
+\chapter{Validity at data-dependent levels}
+\label{chap:tests}
+
+Section 3 of \cite{Kon26b}. A decision is represented by its e-value: $r_\alpha$ by $1/\alpha$ and $n$ by $0$.
+
+\begin{theorem}
+\label{thm:characterizing}
+\lean{Koning2026Axioms.theorem_1}
+\leanok
+The expected size distortion is the unique notion of validity satisfying law invariance, calibration to classical testing and independent selection of the level \cite[Theorem 1]{Kon26b}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:binary-representation}
+Every law on the evidence space is a mixture over levels of binary tests that are all valid or all invalid (Lemma~\ref{lem:binary-representation}); calibration and independent selection conclude.
+\end{proof}
+
+\begin{corollary}
+\label{cor:composite}
+\lean{Koning2026Axioms.corollary_1}
+\leanok
+Composite hypotheses \cite[Corollary 1]{Kon26b}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:characterizing}
+Theorem~\ref{thm:characterizing} under every $P$.
+\end{proof}
+
