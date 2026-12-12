@@ -5,11 +5,45 @@
 
 \begin{lemma}
 \label{lem:binary-representation}
-A measure of mass at most one on $(0,1)$ factorizes as $\mu(da) = q(a)\,\nu(da)$ with $\nu$ a probability measure and $q \le a$ when $\int a^{-1} d\mu \le 1$, $q > a$ otherwise \cite[Lemma 1]{Kon26b}.
+\lean{MeasureTheory.lintegral_inv_le_one_iff_exists_withDensity_eq, MeasureTheory.one_lt_lintegral_inv_iff_exists_withDensity_eq}
+\leanok
+Let $\mu$ be a measure of mass at most $1$ on a nonempty measurable space $\mathcal{X}$, let $a : \mathcal{X} \to [0, 1)$ be measurable, and let $m = \int a(x)^{-1} \mu(dx) \in [0, \infty]$.
+\begin{enumerate}
+\item $m \le 1$ if and only if $\mu(dx) = q(x) \, \nu(dx)$ for a probability measure $\nu$ and a measurable $q \le a$.
+\item $m > 1$ if and only if $\mu(dx) = q(x) \, \nu(dx)$ for a probability measure $\nu$ and a measurable $q$ with $a < q \le 1$.
+\end{enumerate}
+This is \cite[Lemma 1]{Kon26b} when $\mathcal{X} = (0, 1)$ and $a(x) = x$. In (1), it is enough that $a < \infty$ $\mu$-almost everywhere.
 \end{lemma}
 
 \begin{proof}
-\cite[Appendix D]{Kon26b}.
+\leanok
+\uses{lem:density-below}
+(1) If $0 < m \le 1$, take $q = m a$ and $\nu(dx) = (m a(x))^{-1} \mu(dx)$. If $m = 0$, then $\mu = 0$ and $q = 0$. (2) Let $r$ be the density of Lemma~\ref{lem:density-below} for $g = a^{-1}$, and take $q = r^{-1}$ and $\nu(dx) = r(x) \, \mu(dx)$. Conversely, $m = \int q(x) / a(x) \, \nu(dx)$, which is at most $1$ if $q \le a$, and more than $1$ if $q > a$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:density-below}
+\lean{MeasureTheory.exists_lintegral_eq_one_of_one_lt_lintegral}
+\leanok
+Let $\mu$ be a measure of mass at most $1$ and let $g > 1$ be a measurable function with $1 < \int g \, d\mu \le \infty$. There is a measurable $r$ with $1 \le r < g$ and $\int r \, d\mu = 1$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+By monotone convergence, $1 < \int b \, d\mu < \infty$ for a truncation $b = \min(g, k)$ with $k \ge 1$. As $\int 1 \, d\mu \le 1$, some convex combination $r = (1 - s) + s b$ with $s \in [0, 1)$ has integral $1$, and $1 \le r < g$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bernoulli-mixture}
+\lean{ProbabilityTheory.bind_bernoulliMeasure, ProbabilityTheory.exists_bind_bernoulliMeasure_eq_of_lintegral_inv_le_one, ProbabilityTheory.exists_bind_bernoulliMeasure_eq_of_one_lt_lintegral_inv}
+\leanok
+Let $\nu$ be a probability measure on $\mathcal{X}$, let $f : \mathcal{X} \to \mathcal{Y}$ and $q : \mathcal{X} \to [0, 1]$ be measurable, and let $y \in \mathcal{Y}$. The mixture over $x \sim \nu$ of the laws $q(x) \delta_{f(x)} + (1 - q(x)) \delta_y$ is the sum of the image by $f$ of $\mu(dx) = q(x) \, \nu(dx)$ and of $(1 - \mu(\mathcal{X})) \, \delta_y$. By Lemma~\ref{lem:binary-representation}, for every $\mu$ of mass at most $1$, this sum is such a mixture with $q \le a$ if $m \le 1$, and with $q > a$ if $m > 1$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:binary-representation}
+Integrate a nonnegative function against both sides.
 \end{proof}
 
 \begin{lemma}

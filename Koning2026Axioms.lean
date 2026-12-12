@@ -2,7 +2,9 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 public import Koning2026Axioms.ForLMLExplore.MeasureTheory.Constructions.Polish.AnalyticNotMeasurable
 public import Koning2026Axioms.ForLMLExplore.MeasureTheory.Group.AddCircle
+public import Koning2026Axioms.ForLMLExplore.Probability.Distributions.Bernoulli.LevelDecomposition
 public import Koning2026Axioms.ForLMLExplore.Probability.Independence.RandomIndex
+public import Koning2026Axioms.Kon2026b.BinaryRepresentation
 public import Koning2026Axioms.Kon2026b.Corollary1
 public import Koning2026Axioms.Kon2026b.Corollary2
 public import Koning2026Axioms.Kon2026b.Corollary3

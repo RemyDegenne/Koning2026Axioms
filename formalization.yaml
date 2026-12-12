@@ -58,8 +58,9 @@ status:
     (Kon2026b/Counterexamples.lean). They were corrected on 2026-12-12, with the decisions recorded
     in notes/statement-corrections.md. Propositions 2-6 and Corollaries 4-5 (the chapter on
     supported decisions and closure) are proved since 2026-12-12, and so are Theorem 6 and
-    Proposition 9 (the chapter on averaging and conditionality).
-  sorry_count: 11
+    Proposition 9 (the chapter on averaging and conditionality), and Theorems 1-3, Corollary 1 and
+    Proposition 1 (the chapters on tests, e-values and p-values).
+  sorry_count: 6
   sorry_in_definitions: 0
 
 automation:
@@ -98,33 +99,33 @@ alignment:
     - source: "thm:characterizing — Theorem 1"
       lean: "Koning2026Axioms.theorem_1"
       module: "Koning2026Axioms.Kon2026b.Theorem1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
     - source: "cor:composite — Corollary 1"
       lean: "Koning2026Axioms.corollary_1"
       module: "Koning2026Axioms.Kon2026b.Corollary1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
     - source: "thm:e-value — Theorem 2"
       lean: "Koning2026Axioms.theorem_2"
       module: "Koning2026Axioms.Kon2026b.Theorem2"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
     - source: "thm:p-value — Theorem 3"
       lean: "Koning2026Axioms.theorem_3"
       module: "Koning2026Axioms.Kon2026b.Theorem3"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Monotonicity and comonotone aggregation on the probability space; validity is membership of the law."
     - source: "prp:invalid-mixture — Proposition 1"
       lean: "Koning2026Axioms.proposition_1"
       module: "Koning2026Axioms.Kon2026b.Proposition1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
-      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values. The proof does not use the p-validity hypothesis."
     - source: "thm:expected-loss — Theorem 4"
       lean: "Koning2026Axioms.theorem_4"
       module: "Koning2026Axioms.Kon2026b.Theorem4"

@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Koning2026Axioms.Kon2026b.Defs
+public import Koning2026Axioms.Kon2026b.BinaryRepresentation
 
 /-!
 # Theorem 2: e-validity
@@ -33,6 +33,12 @@ theorem theorem_2 {V : Set (Measure ℝ≥0∞)} (hcal : ExtendsClassicalTesting
     (hvalid : SelectsValid V) (hinvalid : SelectsInvalid V) {μ : Measure ℝ≥0∞}
     [IsProbabilityMeasure μ] (hμ : μ evidenceValuesᶜ = 0) :
     μ ∈ V ↔ ∫⁻ x, x ∂μ ≤ 1 := by
-  sorry
+  refine ⟨fun hμV ↦ ?_, fun h ↦ ?_⟩
+  · by_contra h
+    obtain ⟨ν, κ, hν, hκ, hbin, hκa, rfl⟩ := exists_comp_eq_of_one_lt_lintegral hμ (not_le.1 h)
+    exact hinvalid _ ν κ hν hκ
+      (fun a ↦ fun ha ↦ ((hcal a a.property _ inferInstance (hbin a)).1 ha).not_gt (hκa a)) hμV
+  · obtain ⟨ν, κ, hν, hκ, hbin, hκa, rfl⟩ := exists_comp_eq_of_lintegral_le_one hμ h
+    exact hvalid _ ν κ hν hκ fun a ↦ (hcal a a.property _ inferInstance (hbin a)).2 (hκa a)
 
 end Koning2026Axioms

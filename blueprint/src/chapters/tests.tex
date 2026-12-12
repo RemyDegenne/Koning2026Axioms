@@ -1,29 +1,111 @@
 \chapter{Validity at data-dependent levels}
 \label{chap:tests}
 
-Section 3 of \cite{Kon26b}. A decision is represented by its e-value: $r_\alpha$ by $1/\alpha$ and $n$ by $0$.
+Section 3 of \cite{Kon26b}.
+
+A test at level $a \in (0, 1)$ either rejects at level $a$, the decision $r_a$, or does not reject, the decision $n$. A decision is represented by its e-value: $r_a$ by $1/a$ and $n$ by $0$. A notion of validity under a fixed probability measure is represented by the set $V$ of the laws of the valid decision variables: this is law invariance \cite[Axiom 1]{Kon26b}, built in.
+
+\begin{definition}
+\label{def:evidence-space}
+\lean{Koning2026Axioms.evidenceValues, Koning2026Axioms.IsBinaryTestLaw}
+\leanok
+The \emph{evidence space of tests} is $\{0\} \cup (1, \infty) \subseteq [0, \infty]$. A \emph{level $a$ test} has a law on $\{0, 1/a\}$.
+\end{definition}
+
+\begin{definition}
+\label{def:classical-testing}
+\uses{def:evidence-space}
+\lean{Koning2026Axioms.ExtendsClassicalTesting}
+\leanok
+A set $V$ of laws \emph{extends classical testing} if, for every $a \in (0, 1)$, the law $\mu$ of a level $a$ test is in $V$ if and only if $\mu\{1/a\} \le a$ \cite[Axiom 2]{Kon26b}.
+\end{definition}
+
+\begin{definition}
+\label{def:selects-level}
+\uses{def:evidence-space}
+\lean{Koning2026Axioms.SelectsLevel}
+\leanok
+A set $V$ of laws is stable under \emph{independent selection of the level} if, for every law $\rho$ on $(0, 1)$ and every Markov kernel $\kappa$ such that $\kappa_a$ is the law of a level $a$ test, the mixture $\int \kappa_a \, \rho(da)$ is in $V$ when $\kappa_a \in V$ for $\rho$-almost every $a$, and is not in $V$ when $\kappa_a \notin V$ for $\rho$-almost every $a$ \cite[Axiom 3]{Kon26b}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:binary-test-mean}
+\uses{def:evidence-space}
+\lean{Koning2026Axioms.lintegral_of_isBinaryTestLaw, Koning2026Axioms.lintegral_le_one_iff_of_isBinaryTestLaw}
+\leanok
+The law $\mu$ of a level $a$ test has $\int x \, \mu(dx) = \mu\{1/a\} / a$, which is at most $1$ if and only if $\mu\{1/a\} \le a$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Sum over the two points $0$ and $1/a$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:rejection-measure}
+\uses{def:evidence-space}
+\lean{Koning2026Axioms.exists_map_add_smul_dirac_eq}
+\leanok
+For a law $\mu$ on the evidence space there is a measure $R$ on $(0, 1)$ of mass at most $1$ such that $\mu$ is the sum of the image of $R$ by $a \mapsto 1/a$ and of the mass $1 - R(0, 1)$ at $0$. It satisfies $\int a^{-1} R(da) = \int x \, \mu(dx)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The map $a \mapsto 1/a$ is a Borel isomorphism from $(0, 1)$ to $(1, \infty)$: take for $R$ the image of $\mu$ restricted to $(1, \infty)$ by the inverse map.
+\end{proof}
+
+\begin{lemma}
+\label{lem:evidence-mixture}
+\uses{def:evidence-space}
+\lean{Koning2026Axioms.exists_comp_eq_of_lintegral_le_one, Koning2026Axioms.exists_comp_eq_of_one_lt_lintegral, Koning2026Axioms.exists_comp_real_eq_of_lintegral_le_one, Koning2026Axioms.exists_comp_real_eq_of_one_lt_lintegral}
+\leanok
+Every law $\mu$ on the evidence space is a mixture $\int \kappa_a \, \nu(da)$ over the levels $a \in (0, 1)$ of laws $\kappa_a$ of level $a$ tests. If $\int x \, \mu(dx) \le 1$, one can choose $\kappa_a\{1/a\} \le a$ for every $a$. If $\int x \, \mu(dx) > 1$, one can choose $\kappa_a\{1/a\} > a$ for every $a$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:rejection-measure, lem:binary-representation, lem:bernoulli-mixture}
+Let $R$ be the rejection measure of Lemma~\ref{lem:rejection-measure}. Lemma~\ref{lem:binary-representation}, with the level $a$ at $a$, gives $R(da) = q(a) \, \nu(da)$ with $q \le a$ in the first case and $a < q \le 1$ in the second. By Lemma~\ref{lem:bernoulli-mixture}, $\mu$ is the mixture over $a \sim \nu$ of the laws with mass $q(a)$ at $1/a$ and $1 - q(a)$ at $0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:e-validity-axioms}
+\uses{def:classical-testing, def:selects-level}
+\lean{Koning2026Axioms.extendsClassicalTesting_lintegral_le_one, Koning2026Axioms.selectsLevel_lintegral_le_one}
+\leanok
+The set of the laws $\mu$ with $\int x \, \mu(dx) \le 1$ extends classical testing and is stable under independent selection of the level.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:binary-test-mean}
+The first claim is Lemma~\ref{lem:binary-test-mean}. The expectation under a mixture is the mean of the expectations: it is at most $1$ if almost all of them are, and more than $1$ if almost all of them are.
+\end{proof}
 
 \begin{theorem}
 \label{thm:characterizing}
+\uses{def:classical-testing, def:selects-level}
 \lean{Koning2026Axioms.theorem_1}
 \leanok
-The expected size distortion is the unique notion of validity satisfying law invariance, calibration to classical testing and independent selection of the level \cite[Theorem 1]{Kon26b}.
+The set of the laws $\mu$ with $\int x \, \mu(dx) \le 1$ extends classical testing and is stable under independent selection of the level. If $V$ has these two properties, a law $\mu$ on the evidence space is in $V$ if and only if $\int x \, \mu(dx) \le 1$ \cite[Theorem 1]{Kon26b}. For the decision $\phi(\tilde\alpha)$ at a random level $\tilde\alpha$, the integral is the expected size distortion $\E[\Prob(\phi(\tilde\alpha) = r_{\tilde\alpha} \mid \tilde\alpha) / \tilde\alpha]$.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:binary-representation}
-Every law on the evidence space is a mixture over levels of binary tests that are all valid or all invalid (Lemma~\ref{lem:binary-representation}); calibration and independent selection conclude.
+\leanok
+\uses{lem:e-validity-axioms, lem:evidence-mixture}
+The first claim is Lemma~\ref{lem:e-validity-axioms}. By Lemma~\ref{lem:evidence-mixture}, $\mu$ is a mixture over levels of laws of tests that are all classically valid if $\int x \, \mu(dx) \le 1$, and all classically invalid otherwise. As $V$ extends classical testing, these laws are all in $V$, respectively all outside $V$, and independent selection concludes.
 \end{proof}
 
 \begin{corollary}
 \label{cor:composite}
+\uses{def:classical-testing, def:selects-level}
 \lean{Koning2026Axioms.corollary_1}
 \leanok
-Composite hypotheses \cite[Corollary 1]{Kon26b}.
+Let $H$ be a set of probability measures and, for each $P \in H$, let $V_P$ extend classical testing and be stable under independent selection of the level. A measurable decision $\delta$ with values in the evidence space has a law in $V_P$ under every $P \in H$ if and only if $\E^P[\delta] \le 1$ for every $P \in H$ \cite[Corollary 1]{Kon26b}.
 \end{corollary}
 
 \begin{proof}
+\leanok
 \uses{thm:characterizing}
-Theorem~\ref{thm:characterizing} under every $P$.
+Theorem~\ref{thm:characterizing} for the law of $\delta$ under every $P$.
 \end{proof}
-

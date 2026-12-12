@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Koning2026Axioms.Kon2026b.Defs
+public import Koning2026Axioms.Kon2026b.Theorem1
 
 /-!
 # Corollary 1: composite hypotheses
@@ -34,6 +34,12 @@ theorem corollary_1 {Ω : Type*} {mΩ : MeasurableSpace Ω} {Hyp : Set (Measure 
     (hV : ∀ P ∈ Hyp, ExtendsClassicalTesting (V P) ∧ SelectsLevel (V P)) {δ : Ω → ℝ≥0∞}
     (hδ : Measurable δ) (hδE : ∀ ω, δ ω ∈ evidenceValues) :
     (∀ P ∈ Hyp, P.map δ ∈ V P) ↔ ∀ P ∈ Hyp, ∫⁻ ω, δ ω ∂P ≤ 1 := by
-  sorry
+  refine forall₂_congr fun P hP ↦ ?_
+  have := hHyp P hP
+  have hE : P.map δ evidenceValuesᶜ = 0 := by
+    rw [Measure.map_apply hδ measurableSet_evidenceValues.compl, preimage_compl,
+      preimage_eq_univ_iff.2 (range_subset_iff.2 hδE), compl_univ, measure_empty]
+  rw [theorem_1.2 (V P) (hV P hP).1 (hV P hP).2 (P.map δ) inferInstance hE,
+    lintegral_map (f := fun x ↦ x) measurable_id hδ]
 
 end Koning2026Axioms

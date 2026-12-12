@@ -1,40 +1,99 @@
 \chapter{E-validity and p-validity}
 \label{chap:evalues}
 
-Section 4 of \cite{Kon26b}.
+Section 4 of \cite{Kon26b}. An evidence variable takes values in the evidence space of tests (Definition~\ref{def:evidence-space}), and the loss $L(n) = 0$, $L(r_a) = 1/a$ of e-validity is the identity.
+
+\begin{definition}
+\label{def:independent-selection}
+\lean{Koning2026Axioms.SelectsValid, Koning2026Axioms.SelectsInvalid}
+\leanok
+A set $V$ of laws is stable under \emph{independent selection} if, for every Markov kernel $\kappa$ and every probability measure $\rho$ on its index space, the mixture $\int \kappa_t \, \rho(dt)$ is in $V$ when all the $\kappa_t$ are in $V$, and is not in $V$ when no $\kappa_t$ is in $V$ \cite[Axiom E3]{Kon26b}.
+\end{definition}
 
 \begin{theorem}
 \label{thm:e-value}
+\uses{def:classical-testing, def:independent-selection}
 \lean{Koning2026Axioms.theorem_2}
 \leanok
-Calibration and independent selection characterize e-validity \cite[Theorem 2]{Kon26b}.
+If $V$ extends classical testing and is stable under independent selection, a law $\mu$ on the evidence space is in $V$ if and only if $\int x \, \mu(dx) \le 1$ \cite[Theorem 2]{Kon26b}.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:binary-representation}
-As Theorem~\ref{thm:characterizing}, with general mixtures.
+\leanok
+\uses{lem:evidence-mixture}
+As Theorem~\ref{thm:characterizing}: by Lemma~\ref{lem:evidence-mixture}, $\mu$ is a mixture of laws of tests that are all classically valid if $\int x \, \mu(dx) \le 1$, and all classically invalid otherwise. That e-validity has these properties is Lemmas~\ref{lem:e-validity-axioms} and~\ref{lem:expected-loss-axioms}.
+\end{proof}
+
+\begin{definition}
+\label{def:comonotone}
+\lean{Koning2026Axioms.IsComonotone}
+\leanok
+The evidence variables $(e_i)_{i \in \N}$ are \emph{comonotone} if $e_i(x) > e_i(y)$ implies $e_j(x) \ge e_j(y)$, for all $i, j$ and all outcomes $x, y$ \cite[Definition 3]{Kon26b}.
+\end{definition}
+
+\begin{definition}
+\label{def:reject-at}
+\lean{Koning2026Axioms.rejectAt}
+\leanok
+For an evidence variable $e$ and a level $a \in (0, 1)$, let $e_a$ be $1/a$ where $e \ge 1/a$, and $0$ elsewhere.
+\end{definition}
+
+\begin{lemma}
+\label{lem:reject-at}
+\uses{def:reject-at, def:comonotone, def:classical-testing}
+\lean{Koning2026Axioms.rejectAt_le, Koning2026Axioms.isComonotone_rejectAt, Koning2026Axioms.iSup_rejectAt, Koning2026Axioms.map_rejectAt_mem_iff}
+\leanok
+Let $e$ be an evidence variable.
+\begin{enumerate}
+\item $e_a \le e$ for every $a$.
+\item The evidence variables $e_a$, for countably many levels $a$, are comonotone.
+\item $e$ is the supremum of the $e_a$ over the rational levels $a \in (0, 1)$.
+\item If $V$ extends classical testing, the law of $e_a$ is in $V$ if and only if $\Prob(e \ge 1/a) \le a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(2) Every $e_a$ is a nondecreasing function of $e$, and $e_a(x) > e_a(y)$ implies $e(x) > e(y)$. (3) Where $e > 1$, there are rational levels $a$ with $1/a \le e$ arbitrarily close to $e$. (4) $e_a$ is a level $a$ test that rejects on $\{e \ge 1/a\}$.
 \end{proof}
 
 \begin{theorem}
 \label{thm:p-value}
+\uses{def:classical-testing, def:comonotone}
 \lean{Koning2026Axioms.theorem_3}
 \leanok
-Calibration, monotonicity and comonotone aggregation characterize p-validity \cite[Theorem 3]{Kon26b}.
+Let $V$ extend classical testing. On a probability space, call an evidence variable valid if its law is in $V$, and assume that validity is monotone (every $e' \le e$ is valid if $e$ is) and that the supremum of a sequence of comonotone valid evidence variables is valid if it takes its values in the evidence space. Then an evidence variable $e$ is valid if and only if $\Prob(e \ge 1/a) \le a$ for every $a \in (0, 1)$ \cite[Theorem 3]{Kon26b}.
 \end{theorem}
 
 \begin{proof}
-The binary evidence variables $e_\alpha = r_\alpha \indic\{e \succsim r_\alpha\}$ and their supremum over rational levels.
+\leanok
+\uses{lem:reject-at}
+If $e$ is valid, $e_a \le e$ is valid by monotonicity, hence $\Prob(e \ge 1/a) \le a$ by Lemma~\ref{lem:reject-at}. Conversely, the $e_a$ over the rational levels are valid and comonotone, and their supremum is $e$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:p-validity-axioms}
+\uses{def:classical-testing, def:comonotone}
+\lean{Koning2026Axioms.extendsClassicalTesting_pValidity, Koning2026Axioms.pValidity_mono, Koning2026Axioms.pValidity_iSup}
+\leanok
+The bounds $\Prob(e \ge 1/a) \le a$, for every $a \in (0, 1)$, satisfy the assumptions of Theorem~\ref{thm:p-value}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $(e_i)$ be comonotone and satisfy the bounds, and let $a < b < 1$. The events $\{e_i > 1/b\}$ are nested, hence their union $\{\sup_i e_i > 1/b\}$ has probability at most $b$, and it contains $\{\sup_i e_i \ge 1/a\}$. Let $b$ decrease to $a$. The other two claims are direct.
 \end{proof}
 
 \begin{proposition}
 \label{prp:invalid-mixture}
+\uses{def:evidence-space}
 \lean{Koning2026Axioms.proposition_1}
 \leanok
-A p-valid e-invalid law is a mixture of classically invalid binary tests \cite[Proposition 1]{Kon26b}.
+Let $\mu$ be a law on the evidence space with $\mu[1/a, \infty) \le a$ for every $a \in (0, 1)$ and $\int x \, \mu(dx) > 1$. Then $\mu$ is a mixture $\int \kappa_a \, \rho(da)$ over the levels $a \in (0, 1)$ of laws $\kappa_a$ of level $a$ tests with $\kappa_a\{1/a\} > a$ \cite[Proposition 1]{Kon26b}. The first assumption is not needed.
 \end{proposition}
 
 \begin{proof}
-\uses{lem:binary-representation}
-Lemma~\ref{lem:binary-representation} with $m > 1$.
+\leanok
+\uses{lem:evidence-mixture}
+Lemma~\ref{lem:evidence-mixture}, in the second case.
 \end{proof}
-

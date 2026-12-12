@@ -9,7 +9,7 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps a6
 | R1 | Integrals against a mixture of laws over an independent index | exists | `MeasureTheory.Measure.lintegral_bind` | – | |
 | R2 | Laws on two points and their Markov kernel | exists | `ProbabilityTheory.bernoulliKernel` | – | |
 | R3 | Decomposition of a law into laws on two points with the same mean of a given function | staged | S1 | todo | `ForLMLExplore/Probability/Distributions/Bernoulli/MeanDecomposition.lean` |
-| R4 | Factorization of a sub-probability measure through a level, and the representation of a law by binary tests | staged | S1 | todo | `ForLMLExplore/Probability/Distributions/Bernoulli/LevelDecomposition.lean` |
+| R4 | Factorization of a sub-probability measure through a level, and the representation of a law by binary tests | staged | S1 | proved | `ForLMLExplore/Probability/Distributions/Bernoulli/LevelDecomposition.lean` |
 | R5 | Complementary convex subsets of a finite-dimensional convex set: the closed one is cut by an affine function on a face | staged | S2 | todo | `ForLMLExplore/Analysis/Convex/ComplementaryConvex.lean` |
 | R6 | An analytic subset of the Baire space that is not a Borel set | staged | S3 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/AnalyticNotMeasurable.lean` |
 | R7 | Universal measurability of analytic sets | exists | `MeasureTheory.AnalyticSet.nullMeasurableSet` | – | |
@@ -40,9 +40,10 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps a6
   (`LMLExplore/EValues/Merging/Independent/TwoPoint.lean`), so the item does not advance it. The case
   of an infinite mean follows by truncation: the laws on two points then have mean more than any
   given finite bound.
-- R4: Lemma 1 of [Kon26b], for Theorems 1–2 and Proposition 1 (`lem:binary-representation`). Its
-  proof uses no structure on `(0, 1)`: state it for a measure `μ` with mass at most `1` on a
-  nonempty measurable space and a measurable level `a` with values in `(0, 1)`.
+- R4: Lemma 1 of [Kon26b], for Theorems 1–2 and Proposition 1 (`lem:binary-representation`,
+  `lem:bernoulli-mixture`). It is proved as two equivalences on an arbitrary measurable space, for
+  a level with values in `[0, 1)`, with the explicit density of `lem:density-below` in place of the
+  intermediate value theorem.
 - R5: for Theorem 4 (`lem:separation`). LMLExplore has the faces of a convex set
   (`LMLExplore/Analysis/Convex/Face.lean`, `Convex.exists_forall_sub_mem_faceDirection`) and Mathlib
   the separation theorem. The face is needed: the scores of [Kon26b] take the value `∞` outside it.
@@ -71,10 +72,10 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps a6
   For `f` the identity of `ℝ` and `m = 0`, it is the decomposition behind Skorokhod's embedding.
 - When the mean is infinite, for every finite `c`, the same with means of at least `c`.
 - For a measure `μ` with mass at most `1` on a nonempty measurable space and a measurable
-  `a : 𝓧 → (0, 1)`, with `m = ∫⁻ a⁻¹ ∂μ`, a probability measure `ν` and a measurable `q : 𝓧 → [0, 1]`
-  with `μ = ν.withDensity q`, and with `q ≤ a` everywhere if `m ≤ 1` and `a < q` everywhere if
-  `1 < m ≤ ∞` [Kon26b, Lemma 1]. A law of an e-value is thus a mixture of laws on `{0, x}`, all with
-  mean at most `1` or all with mean more than `1`.
+  `a : 𝓧 → [0, 1)`, with `m = ∫⁻ a⁻¹ ∂μ`, a probability measure `ν` and a measurable `q : 𝓧 → [0, 1]`
+  with `μ = ν.withDensity q`, and with `q ≤ a` everywhere exactly when `m ≤ 1` and `a < q`
+  everywhere exactly when `1 < m ≤ ∞` [Kon26b, Lemma 1]. A law of an e-value is thus a mixture of
+  laws on `{0, x}`, all with mean at most `1` or all with mean more than `1`.
 - For finitely many moment constraints on a standard Borel space, the extreme points of the set of
   laws that satisfy them are the laws with finitely many atoms, at most one more than the number of
   constraints [Win88].
