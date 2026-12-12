@@ -56,8 +56,9 @@ status:
     Phase 2 (since 2026-12-12): the first versions of Theorem 4, Corollary 3 and Propositions 7 and
     8 were false, because they missed two conventions of the paper
     (Kon2026b/Counterexamples.lean). They were corrected on 2026-12-12, with the decisions recorded
-    in notes/statement-corrections.md.
-  sorry_count: 20
+    in notes/statement-corrections.md. Propositions 2-6 and Corollaries 4-5 (the chapter on
+    supported decisions and closure) are proved since 2026-12-12.
+  sorry_count: 13
   sorry_in_definitions: 0
 
 automation:
@@ -162,39 +163,39 @@ alignment:
     - source: "prp:supported — Proposition 2"
       lean: "Koning2026Axioms.proposition_2"
       module: "Koning2026Axioms.Kon2026b.Proposition2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prp:least-supporting — Proposition 3"
       lean: "Koning2026Axioms.proposition_3"
       module: "Koning2026Axioms.Kon2026b.Proposition3"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Evidence in a complete lattice; the measurability of e_C is not needed."
     - source: "prp:optimal-evidence — Proposition 4"
       lean: "Koning2026Axioms.proposition_4"
       module: "Koning2026Axioms.Kon2026b.Proposition4"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prp:closure — Proposition 5"
       lean: "Koning2026Axioms.proposition_5"
       module: "Koning2026Axioms.Kon2026b.Proposition5"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "cor:e-closure — Corollary 4"
       lean: "Koning2026Axioms.corollary_4"
       module: "Koning2026Axioms.Kon2026b.Corollary4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Arbitrary losses of rejection sets; selections measurable as maps to a finite set."
     - source: "cor:e-measure — Corollary 5"
       lean: "Koning2026Axioms.corollary_5"
       module: "Koning2026Axioms.Kon2026b.Corollary5"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prp:antitone — Proposition 6"
       lean: "Koning2026Axioms.proposition_6"
       module: "Koning2026Axioms.Kon2026b.Proposition6"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:numerical-maximality — Theorem 6"
       lean: "Koning2026Axioms.theorem_6"

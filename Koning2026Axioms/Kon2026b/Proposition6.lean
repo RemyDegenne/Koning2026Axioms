@@ -35,6 +35,14 @@ theorem proposition_6 {Ω : Type*} {mΩ : MeasurableSpace Ω} {Hyp : Set (Measur
     (hsmall : ∀ P ∈ Hyp, ∃ H ∈ ℋ, P ∈ H ∧ ∀ G ∈ ℋ, P ∈ G → H ⊆ G) :
     (∀ P ∈ Hyp, ∫⁻ x, (⨆ H ∈ ℋ, ⨆ (_ : P ∈ H), e H x) ∂P ≤ 1) ↔
       ∀ P ∈ Hyp, ∀ H ∈ ℋ, P ∈ H → (∀ G ∈ ℋ, P ∈ G → H ⊆ G) → ∫⁻ x, e H x ∂P ≤ 1 := by
-  sorry
+  -- The supremum over the true hypotheses is attained at a smallest one.
+  have hsup {P : Measure Ω} {H : Set (Measure Ω)} (hH : H ∈ ℋ) (hPH : P ∈ H)
+      (hmin : ∀ G ∈ ℋ, P ∈ G → H ⊆ G) (x : Ω) : ⨆ G ∈ ℋ, ⨆ (_ : P ∈ G), e G x = e H x :=
+    le_antisymm (iSup₂_le fun G hG ↦ iSup_le fun hPG ↦ hanti H hH G hG (hmin G hG hPG) x)
+      (le_iSup₂_of_le H hH (le_iSup_of_le hPH le_rfl))
+  refine ⟨fun h P hP H hH hPH hmin ↦ ?_, fun h P hP ↦ ?_⟩
+  · simpa only [hsup hH hPH hmin] using h P hP
+  · obtain ⟨H, hH, hPH, hmin⟩ := hsmall P hP
+    simpa only [hsup hH hPH hmin] using h P hP H hH hPH hmin
 
 end Koning2026Axioms

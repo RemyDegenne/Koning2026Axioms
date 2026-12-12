@@ -32,7 +32,7 @@ namespace Koning2026Axioms
 theorem proposition_2 {Ω 𝓓 𝓔 : Type*} [MeasurableSpace Ω] [MeasurableSpace 𝓓]
     [MeasurableSpace 𝓔] [Preorder 𝓔] {π : 𝓓 → 𝓔} (hπ : Measurable π) {VE : (Ω → 𝓔) → Prop}
     (hmono : ∀ e e' : Ω → 𝓔, Measurable e' → VE e → e' ≤ e → VE e') {e : Ω → 𝓔} (he : VE e) :
-    IsPostHocValid VE π (fun x ↦ supported π (e x)) := by
-  sorry
+    IsPostHocValid VE π (fun x ↦ supported π (e x)) :=
+  fun δ hδ hδe ↦ hmono e (π ∘ δ) (hπ.comp hδ) he hδe
 
 end Koning2026Axioms

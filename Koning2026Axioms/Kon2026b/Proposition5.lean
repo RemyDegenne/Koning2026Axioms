@@ -39,6 +39,10 @@ theorem proposition_5 {Ω 𝓓 𝓔 : Type*} [MeasurableSpace Ω] [MeasurableSpa
     (∀ δ, Measurable δ → VE (π ∘ δ) → VE (π ∘ close δ)) ∧ (∀ δ, δ ≤ close δ) ∧
       (∀ δ, close (close δ) ≤ close δ ∧ close δ ≤ close (close δ)) ∧
       (Monotone π → Monotone close ∧ ∀ δ x, π (close δ x) ≤ π (δ x) ∧ π (δ x) ≤ π (close δ x)) := by
-  sorry
+  have hext (δ : Ω → 𝓓) : δ ≤ close δ := fun x ↦ hgreatest δ x (δ x) le_rfl
+  refine ⟨fun δ hδ hVE ↦ hmono _ _ (hπ.comp (hmeas δ hδ)) hVE (hsupp δ), hext,
+    fun δ ↦ ⟨fun x ↦ hgreatest δ x _ ((hsupp (close δ) x).trans (hsupp δ x)), hext _⟩,
+    fun hπmono ↦ ⟨fun δ δ' hδ x ↦ hgreatest δ' x _ ((hsupp δ x).trans (hπmono (hδ x))),
+      fun δ x ↦ ⟨hsupp δ x, hπmono (hext δ x)⟩⟩⟩
 
 end Koning2026Axioms

@@ -39,6 +39,14 @@ theorem proposition_3 {Ω 𝓓 𝓔 : Type*} [MeasurableSpace Ω] [MeasurableSpa
     (hsel : ∃ δ : ℕ → Ω → 𝓓, (∀ k, Measurable (δ k)) ∧ (∀ k x, δ k x ∈ C x) ∧
       Monotone (fun k x ↦ π (δ k x)) ∧ ∀ x, ⨆ k, π (δ k x) = ⨆ d ∈ C x, π d) :
     IsPostHocValid VE π C ↔ VE fun x ↦ ⨆ d ∈ C x, π d := by
-  sorry
+  refine ⟨fun hC ↦ ?_, fun he δ hδ hδC ↦
+    hmono _ (π ∘ δ) (hπ.comp hδ) he fun x ↦ le_iSup₂_of_le (δ x) (hδC x) le_rfl⟩
+  obtain ⟨δ, hδ, hδC, hδmono, hδsup⟩ := hsel
+  have hsup : (fun x ↦ ⨆ d ∈ C x, π d) = ⨆ k, π ∘ δ k := by
+    ext1 x
+    rw [iSup_apply, ← hδsup x]
+    rfl
+  rw [hsup]
+  exact hcont _ (fun k ↦ hC (δ k) (hδ k) (hδC k)) hδmono
 
 end Koning2026Axioms

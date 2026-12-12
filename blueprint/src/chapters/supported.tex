@@ -3,80 +3,104 @@
 
 Sections 6 and 7 of \cite{Kon26b}.
 
+Let $\mathcal{X}$ be the sample space, $\mathcal{D}$ a decision space and $\mathcal{E}$ a preordered evidence space, all measurable, and let $\pi : \mathcal{D} \to \mathcal{E}$ be a measurable map. A notion of validity of the evidence variables $e : \mathcal{X} \to \mathcal{E}$ is given, and a decision variable $\delta : \mathcal{X} \to \mathcal{D}$ is valid when $\pi \circ \delta$ is. Validity is \emph{monotone} when every measurable $e' \le e$ is valid for a valid $e$ \cite[Axiom E4]{Kon26b}. No other property of validity is used, except in Proposition~\ref{prp:least-supporting}.
+
+\begin{definition}
+\label{def:supported}
+\lean{Koning2026Axioms.supported}
+\leanok
+The set of the decisions \emph{supported} by the evidence $e \in \mathcal{E}$ is $S_e = \{d \in \mathcal{D} : \pi(d) \le e\}$.
+\end{definition}
+
+\begin{definition}
+\label{def:post-hoc-valid}
+\lean{Koning2026Axioms.IsPostHocValid}
+\leanok
+A set-valued map $C : \mathcal{X} \to 2^{\mathcal{D}}$ is \emph{post-hoc valid} if every measurable selection $\delta(x) \in C(x)$ is valid \cite[Definition 4]{Kon26b}.
+\end{definition}
+
 \begin{proposition}
 \label{prp:supported}
+\uses{def:supported, def:post-hoc-valid}
 \lean{Koning2026Axioms.proposition_2}
 \leanok
-Supported decisions are post-hoc valid \cite[Proposition 2]{Kon26b}.
+If validity is monotone and $e$ is valid, then $x \mapsto S_{e(x)}$ is post-hoc valid \cite[Proposition 2]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-Monotonicity.
+\leanok
+A measurable selection $\delta$ satisfies $\pi \circ \delta \le e$, hence $\pi \circ \delta$ is valid by monotonicity.
 \end{proof}
 
 \begin{proposition}
 \label{prp:least-supporting}
+\uses{def:post-hoc-valid}
 \lean{Koning2026Axioms.proposition_3}
 \leanok
-The least supporting evidence \cite[Proposition 3]{Kon26b}.
+Let $\mathcal{E}$ be a complete lattice, and let validity be monotone and continuous from below: the supremum of a nondecreasing sequence of valid evidence variables is valid. Let $e_C(x) = \sup \{\pi(d) : d \in C(x)\}$, and assume that $C$ has measurable selections $\delta_k$ with $\pi \circ \delta_k \uparrow e_C$ pointwise. Then $C$ is post-hoc valid if and only if $e_C$ is valid \cite[Proposition 3]{Kon26b}. The measurability of $e_C$, which the paper assumes, is not needed.
 \end{proposition}
 
 \begin{proof}
-Monotonicity and continuity from below.
+\leanok
+If $e_C$ is valid, a measurable selection $\delta$ of $C$ satisfies $\pi \circ \delta \le e_C$, hence it is valid by monotonicity. Conversely, every $\pi \circ \delta_k$ is valid by post-hoc validity, and $e_C$ is their increasing limit.
 \end{proof}
 
 \begin{proposition}
 \label{prp:optimal-evidence}
 \lean{Koning2026Axioms.proposition_4}
 \leanok
-Optimal decisions from optimal evidence \cite[Proposition 4]{Kon26b}.
+Let $\mathcal{D}$ be preordered, and let $\trianglelefteq$ be a transitive relation on decision variables such that $\delta \le \delta'$ pointwise implies $\delta \trianglelefteq \delta'$. Let validity be monotone and $e^*$ be a valid evidence variable such that, for every valid $e$ and every decision variable $\delta$ with $\pi \circ \delta \le e$, some $\delta'$ with $\pi \circ \delta' \le e^*$ satisfies $\delta \trianglelefteq \delta'$. If $\delta^*$ is measurable and $\delta^*(x)$ is a greatest element of $\{d : \pi(d) \le e^*(x)\}$ for every $x$, then $\delta^*$ is valid, and $\delta \trianglelefteq \delta^*$ for every valid decision variable $\delta$ \cite[Proposition 4]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-The evidence $\pi(\delta)$ of a valid $\delta$ supports it.
+\leanok
+As $\pi \circ \delta^* \le e^*$, $\delta^*$ is valid by monotonicity. A valid $\delta$ is supported by its own evidence $\pi \circ \delta$, which is valid. Hence $\delta \trianglelefteq \delta'$ for some $\delta'$ supported by $e^*$, and $\delta' \le \delta^*$ pointwise.
 \end{proof}
 
 \begin{proposition}
 \label{prp:closure}
 \lean{Koning2026Axioms.proposition_5}
 \leanok
-The closure operator \cite[Proposition 5]{Kon26b}.
+Let $\mathcal{D}$ be preordered and validity be monotone. Let $\delta \mapsto \overline{\delta}$ preserve measurability, with $\overline{\delta}(x)$ a greatest element of $\{d : \pi(d) \le \pi(\delta(x))\}$ for every $\delta$ and $x$. Then $\delta \mapsto \overline{\delta}$ preserves validity, $\delta \le \overline{\delta}$, and $\overline{\overline{\delta}}$ and $\overline{\delta}$ are each at most the other. If $\pi$ is monotone, then $\delta \mapsto \overline{\delta}$ is monotone, and $\pi \circ \overline{\delta}$ and $\pi \circ \delta$ are each at most the other \cite[Proposition 5]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-Greatest supported elements.
+\leanok
+$\pi \circ \overline{\delta} \le \pi \circ \delta$ gives the validity of $\overline{\delta}$. The decision $\delta(x)$ is supported by its own evidence, hence $\delta \le \overline{\delta}$. A decision supported by $\pi(\overline{\delta}(x))$ is supported by $\pi(\delta(x))$, hence $\overline{\overline{\delta}} \le \overline{\delta}$. Let $\pi$ be monotone. If $\delta \le \delta'$, a decision supported by $\pi(\delta(x))$ is supported by $\pi(\delta'(x))$, hence $\overline{\delta} \le \overline{\delta'}$. Finally, $\delta \le \overline{\delta}$ gives $\pi \circ \delta \le \pi \circ \overline{\delta}$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:e-closure}
 \lean{Koning2026Axioms.corollary_4}
 \leanok
-The e-closure principle \cite[Corollary 4]{Kon26b}.
+Let $\mathcal{P}$ be a set of measures on $\mathcal{X}$, $\mathcal{H}$ a finite set of hypotheses and $L_P(R) \in [0, \infty]$ the loss of the rejection set $R \subseteq \mathcal{H}$ under $P$. Let $C(x)$ be a nonempty set of rejection sets, with $\{x : R \in C(x)\}$ measurable for every $R$. Every measurable selection $R$ of $C$ satisfies $\int L_P(R(x)) \, dP(x) \le 1$ for every $P \in \mathcal{P}$, if and only if there are measurable $e_P : \mathcal{X} \to [0, \infty]$ with $\int e_P \, dP \le 1$ and $L_P(R) \le e_P(x)$ for every $P \in \mathcal{P}$, $x$ and $R \in C(x)$ \cite[Corollary 4]{Kon26b}.
 \end{corollary}
 
 \begin{proof}
-Supported sets are post-hoc valid; conversely the largest loss over $C(x)$ is a valid e-variable.
+\leanok
+If the $e_P$ exist, a selection $R$ of $C$ satisfies $L_P(R(x)) \le e_P(x)$ for every $x$. Conversely, there are finitely many rejection sets, hence for every $P$ a measurable selection $R_P$ of $C$ that maximizes $L_P$ on $C(x)$ for every $x$. Take $e_P(x) = L_P(R_P(x))$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:e-measure}
 \lean{Koning2026Axioms.corollary_5}
 \leanok
-Closure into an e-measure \cite[Corollary 5]{Kon26b}.
+Let $\mathcal{H}$ be a set of subsets of $\mathcal{P}$. For $e : \mathcal{H} \to [0, \infty]$, let $L_P(e) = \sup \{e(H) : H \in \mathcal{H}, P \in H\}$ and $\overline{e}(H) = \inf_{P \in H} L_P(e)$. Then $L_P(e') \le L_P(e)$ for every $P$ if and only if $e' \le \overline{e}$. Moreover $\overline{e}(\bigcup_{H \in \mathcal{S}} H) = \inf_{H \in \mathcal{S}} \overline{e}(H)$ for every $\mathcal{S} \subseteq \mathcal{H}$ whose union is in $\mathcal{H}$, $L_P(\overline{e}) = L_P(e)$ for every $P$, and $e \mapsto \overline{e}$ is extensive, idempotent and monotone \cite[Corollary 5]{Kon26b}.
 \end{corollary}
 
 \begin{proof}
-Order theory of infima and suprema.
+\leanok
+$L_P(e') \le L_P(e)$ for every $P$ means $e'(H) \le L_P(e)$ for every $H \in \mathcal{H}$ and $P \in H$, which is $e' \le \overline{e}$. With $e' = e$ it gives $e \le \overline{e}$, hence $L_P(e) \le L_P(\overline{e})$, and with $e' = \overline{e}$ it gives $L_P(\overline{e}) \le L_P(e)$. Idempotence follows, as $\overline{e}$ depends on $e$ through the $L_P(e)$ only, and monotonicity, as $L_P$ is monotone. The infimum over a union is the infimum of the infima.
 \end{proof}
 
 \begin{proposition}
 \label{prp:antitone}
 \lean{Koning2026Axioms.proposition_6}
 \leanok
-Uniform validity of antitone e-functions \cite[Proposition 6]{Kon26b}.
+Let $\mathcal{H}$ be a set of hypotheses and $e(H \mid x) \in [0, \infty]$, with $e(H' \mid x) \le e(H \mid x)$ for $H \subseteq H'$ in $\mathcal{H}$. Assume that every $P \in \mathcal{P}$ has a smallest true hypothesis $H_P \in \mathcal{H}$. Then $\int \sup_{H \ni P} e(H \mid x) \, dP(x) \le 1$ for every $P \in \mathcal{P}$ if and only if $\int e(H_P \mid x) \, dP(x) \le 1$ for every $P \in \mathcal{P}$ \cite[Proposition 6]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-The supremum over true hypotheses is attained at the smallest one.
+\leanok
+$\sup_{H \ni P} e(H \mid x) = e(H_P \mid x)$, as $H_P \subseteq H$ for every $H \ni P$ in $\mathcal{H}$.
 \end{proof}
-

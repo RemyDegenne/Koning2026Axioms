@@ -42,6 +42,9 @@ theorem proposition_4 {Ω 𝓓 𝓔 : Type*} [MeasurableSpace Ω] [MeasurableSpa
     {δ : Ω → 𝓓} (hδ : Measurable δ) (hδe : ∀ x, π (δ x) ≤ e x)
     (hδmax : ∀ x d, π d ≤ e x → d ≤ δ x) :
     VE (π ∘ δ) ∧ ∀ δ' : Ω → 𝓓, Measurable δ' → VE (π ∘ δ') → r δ' δ := by
-  sorry
+  refine ⟨hmono e _ (hπ.comp hδ) he hδe, fun δ' hδ' hVE ↦ ?_⟩
+  -- The evidence `π ∘ δ'` supports `δ'`, so `e` supports some `δ''` preferred to `δ'`.
+  obtain ⟨δ'', -, hδ''e, hr'⟩ := hpref (π ∘ δ') (hπ.comp hδ') hVE δ' hδ' fun _ ↦ le_rfl
+  exact _root_.trans hr' (hr δ'' δ fun x ↦ hδmax x (δ'' x) (hδ''e x))
 
 end Koning2026Axioms

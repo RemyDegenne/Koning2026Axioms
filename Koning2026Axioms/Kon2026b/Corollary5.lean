@@ -40,6 +40,21 @@ theorem corollary_5 {M : Type*} (ℋ : Set (Set M)) :
     (∀ (e : Set M → ℝ≥0∞) (P : M), Lf P (cl e) = Lf P e) ∧
     (∀ e : Set M → ℝ≥0∞, ∀ H ∈ ℋ, cl (cl e) H = cl e H) ∧
     (∀ e e' : Set M → ℝ≥0∞, (∀ H ∈ ℋ, e H ≤ e' H) → ∀ H ∈ ℋ, cl e H ≤ cl e' H) := by
-  sorry
+  intro Lf cl
+  have hle_Lf (e : Set M → ℝ≥0∞) {H : Set M} (hH : H ∈ ℋ) {P : M} (hP : P ∈ H) : e H ≤ Lf P e :=
+    le_iSup₂_of_le H hH (le_iSup_of_le hP le_rfl)
+  -- An e-function has smaller losses than `e` exactly when it is below the closure of `e`.
+  have hgc (e e' : Set M → ℝ≥0∞) : (∀ P, Lf P e' ≤ Lf P e) ↔ ∀ H ∈ ℋ, e' H ≤ cl e H :=
+    ⟨fun h H hH ↦ le_iInf₂ fun P hP ↦ (hle_Lf e' hH hP).trans (h P),
+      fun h P ↦ iSup₂_le fun H hH ↦ iSup_le fun hP ↦ (h H hH).trans (iInf₂_le P hP)⟩
+  have hext (e : Set M → ℝ≥0∞) : ∀ H ∈ ℋ, e H ≤ cl e H := (hgc e e).1 fun _ ↦ le_rfl
+  have hLf (e : Set M → ℝ≥0∞) (P : M) : Lf P (cl e) = Lf P e :=
+    le_antisymm ((hgc e (cl e)).2 (fun _ _ ↦ le_rfl) P)
+      (iSup₂_mono fun H hH ↦ iSup_mono fun _ ↦ hext e H hH)
+  refine ⟨hgc, fun e 𝒮 _ _ ↦ iInf_sUnion 𝒮 fun P ↦ Lf P e, hext, hLf, fun e H _ ↦ ?_,
+    fun e e' h ↦ (hgc e' (cl e)).1 fun P ↦ ?_⟩
+  · simp only [cl, hLf]
+  · rw [hLf]
+    exact iSup₂_mono fun H hH ↦ iSup_mono fun _ ↦ h H hH
 
 end Koning2026Axioms
