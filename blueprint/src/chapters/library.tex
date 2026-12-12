@@ -32,3 +32,71 @@ The Baire space has an analytic subset that is not a Borel set \cite[Theorem 14.
 \leanok
 The diagonal of a closed set that is universal for the closed subsets of the square of the Baire space.
 \end{proof}
+
+\section{Laws as images of the uniform law on the circle}
+
+\begin{lemma}
+\label{lem:circle-representation}
+\lean{UnitAddCircle.exists_measurePreserving_unitInterval, UnitAddCircle.exists_measurable_map_eq}
+\leanok
+Every law on a nonempty standard Borel space is the image of the uniform law on the circle $\R / \mathbb{Z}$ by a measurable function.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The map that sends the class of $x \in (0, 1]$ to $x$ preserves the uniform laws of the circle and of the unit interval, and Mathlib has the result for the unit interval.
+\end{proof}
+
+\begin{lemma}
+\label{lem:circle-shift}
+\lean{UnitAddCircle.map_comp_add_left}
+\leanok
+Under the uniform law on the circle, $x \mapsto f(t + x)$ has the law of $f$, for every measurable $f$ and every $t$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The uniform law is invariant under translations.
+\end{proof}
+
+\section{Selection by an independent index}
+
+Let $(X_i)_{i \in \mathcal{I}}$ be a countable family of random variables and $I$ a random index that is independent of the family.
+
+\begin{lemma}
+\label{lem:select-mixture}
+\lean{ProbabilityTheory.measurable_select, ProbabilityTheory.IndepFun.measure_preimage_inter_select}
+\leanok
+The selected variable $X_I$ is measurable, and $P(I \in t, X_I \in s) = \int_t P(X_i \in s) \, P_I(di)$ for all measurable $t$ and $s$, where $P_I$ is the law of $I$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The joint law of $I$ and $(X_i)_i$ is a product measure, and $(i, x) \mapsto x_i$ is measurable since the index set is countable.
+\end{proof}
+
+\begin{lemma}
+\label{lem:select-law}
+\lean{ProbabilityTheory.IndepFun.map_eq_of_select_ae_eq}
+\leanok
+If $I$ is also independent of a family $(Y_i)_i$ and $X_I = Y_I$ almost surely, then $X_i$ and $Y_i$ have the same law for every $i$ with $P(I = i) > 0$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:select-mixture}
+By Lemma~\ref{lem:select-mixture} with $t = \{i\}$, $P(I = i) P(X_i \in s) = P(I = i, X_I \in s) = P(I = i, Y_I \in s) = P(I = i) P(Y_i \in s)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:select-indep}
+\lean{ProbabilityTheory.IndepFun.indepFun_select}
+\leanok
+If all the $X_i$ have the same law, then $X_I$ is independent of $I$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:select-mixture}
+The integrand in Lemma~\ref{lem:select-mixture} is constant.
+\end{proof}

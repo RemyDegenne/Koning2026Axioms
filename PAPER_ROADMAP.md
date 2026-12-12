@@ -20,6 +20,8 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps a6
 | R12 | Closure operator of a Galois connection | exists | `GaloisConnection.closureOperator` | – | |
 | R13 | Notions of validity, their axioms, and the axioms for expected-loss bounds | paper | | proved | `Kon2026b/Defs.lean`, `Kon2026b/ExpectedLoss.lean` |
 | R14 | Score of a decision from the valid mixtures of three reference decisions, and its measurability | paper | | todo | `Kon2026b/Score.lean` |
+| R15 | Every law on a standard Borel space as the image of the uniform law on the circle, and the laws of the shifts | staged | S4 | proved | `ForLMLExplore/MeasureTheory/Group/AddCircle.lean` |
+| R16 | Joint law of an independent index and of the variable that it selects in a countable family | staged | S5 | proved | `ForLMLExplore/Probability/Independence/RandomIndex.lean` |
 
 ## Notes
 
@@ -53,6 +55,10 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps a6
   R3, R5 and R14 are needed for Theorem 4 and Corollary 3. Corollary 3 does not assume the
   measurability of the valid indices: keep the construction of the score separate from its
   measurability.
+- R15: for Theorem 6, on top of R8 and R9. LMLExplore's `LMLExplore/MeasureTheory/Group/AddCircle.lean`
+  has the uniform laws on the finite cosets of the circle; the port goes in the same file.
+- R16: for Proposition 9, on top of R10. The variables of the family may depend on each other; only
+  the index is independent of the family.
 
 ## Proposed targets
 
@@ -101,3 +107,28 @@ References: [Kon26b], Appendix E, Lemma 2; J.-E. Martínez-Legaz and I. Singer, 
 
 References: [Kec95] A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics
 156, Springer, 1995, Section 14.
+
+### S4. Representation of laws on atomless spaces
+
+- For a standard Borel space `Ω` with a probability measure `P` without atoms, a measure-preserving
+  map from `(Ω, P)` to the unit interval [Kec95, Theorem 17.41], and for every probability measure
+  `μ` on a nonempty standard Borel space `Y`, a measurable `f : Ω → Y` with `P.map f = μ`. R15 has the
+  case of the circle `ℝ / ℤ`.
+- The version with a parameter: a Markov kernel `κ` from `X` to `Y` as the laws of `f x`, for a jointly
+  measurable `f : X → Ω → Y`. Mathlib has it for the unit interval,
+  `ProbabilityTheory.Kernel.exists_measurable_map_eq_unitInterval`.
+- For a compact group with its Haar probability measure, the translates of a function have the same
+  law, and their average over the group is the constant equal to the mean.
+
+References: [Kec95], see S3; O. Kallenberg, *Foundations of Modern Probability*, 3rd edition,
+Springer, 2021, for the version with a parameter.
+
+### S5. Selection by an independent index
+
+- For a jointly measurable process `X : T → Ω → 𝓧` and a random index `I : Ω → T` that is independent
+  of `X`, the law of `X i` as the conditional distribution of `X_I` given `I = i`
+  (`HasCondDistrib`), and the law of `X_I` as the mixture of these laws over the law of `I`. R16 has
+  the case of a countable `T`, on measurable rectangles.
+- If `X_I = Y_I` almost surely for two such processes, then `X i` and `Y i` have the same law for
+  almost every `i` under the law of `I`, when `𝓧` is countably generated.
+- If `X i` has the same law for almost every `i`, then `X_I` has this law and is independent of `I`.

@@ -3,25 +3,45 @@
 
 Section 9 and Appendix B of \cite{Kon26b}.
 
+\section{Averaging}
+
+The evidence space is $[0, \infty]$. A notion of validity tells, for every probability space $(\Omega, P)$, which of the measurable $e : \Omega \to [0, \infty]$ are valid. It is
+\begin{itemize}
+\item \emph{law invariant} if the validity of $e$ under $P$ depends only on the law of $e$, also across probability spaces \cite[Axiom N1]{Kon26b};
+\item \emph{averaging} if, for a jointly measurable family $(e_t)_{t \in T}$ of valid evidence variables and a probability measure $\rho$ on $T$, the average $\omega \mapsto \int e_t(\omega) \, \rho(dt)$ is valid \cite[Axiom N2]{Kon26b};
+\item \emph{normalized} if a valid constant is at most $1$ \cite[Axiom N3]{Kon26b}.
+\end{itemize}
+
 \begin{theorem}
 \label{thm:numerical-maximality}
 \lean{Koning2026Axioms.theorem_6}
 \leanok
-E-validity is the largest law-invariant, averaging and normalized notion of validity \cite[Theorem 6]{Kon26b}.
+E-validity, $\E^P[e] \le 1$, is law invariant, averaging and normalized, and every notion of validity with these three properties is contained in it \cite[Theorem 6]{Kon26b}.
 \end{theorem}
 
 \begin{proof}
-Represent a valid $e$ by its quantile function on $[0,1)$ and average its shifts: the constant $\E[e]$ is valid, hence at most $1$.
+\leanok
+\uses{lem:circle-representation, lem:circle-shift}
+E-validity is law invariant because the mean of $e$ is the mean of its law, averaging by Tonelli's theorem, and normalized because the mean of a constant is the constant.
+
+Conversely, let $e$ be valid under $P$ for a notion of validity with the three properties. By Lemma~\ref{lem:circle-representation}, there is a measurable $g : \R / \mathbb{Z} \to [0, \infty]$ whose law under the uniform law $\lambda$ is the law of $e$. By Lemma~\ref{lem:circle-shift}, every shift $u \mapsto g(t + u)$ has this law too, hence is valid under $\lambda$. Their average over $t$ is valid, and it is the constant $\int g(t + u) \, \lambda(dt) = \int g \, d\lambda = \E^P[e]$. By normalization, $\E^P[e] \le 1$. The paper takes for $g$ the quantile function of $e$.
 \end{proof}
+
+\section{Conditionality}
+
+Fix a probability space $(\Omega, P)$ and a notion of validity of the measurable $\delta : \Omega \to \mathcal{D}$. It is \emph{law invariant} if two variables with the same law have the same validity. It satisfies \emph{conditionality} if, for every index $I$ with values in a finite set and all families $(\delta_i)$ and $(\delta'_i)$ that are each independent of $I$ and satisfy $\delta_I = \delta'_I$ almost surely, $\delta_i$ and $\delta'_i$ have the same validity for every $i$ with $P(I = i) > 0$ \cite[Axiom C1]{Kon26b}.
 
 \begin{proposition}
 \label{prp:conditionality}
 \lean{Koning2026Axioms.proposition_9}
 \leanok
-Conditionality and law invariance \cite[Proposition 9]{Kon26b}.
+Law invariance implies conditionality. The converse holds if, for every pair of variables, there is an index with values in a set of two points, independent of the pair, that takes both values with positive probability \cite[Proposition 9]{Kon26b}. The paper enlarges the probability space to get this index.
 \end{proposition}
 
 \begin{proof}
-Conditional laws given an independent index.
-\end{proof}
+\leanok
+\uses{lem:select-law, lem:select-indep}
+Suppose that validity is law invariant. By Lemma~\ref{lem:select-law}, $\delta_i$ and $\delta'_i$ have the same law when $P(I = i) > 0$, hence the same validity.
 
+Conversely, suppose conditionality, let $\delta_1$ and $\delta_2$ have the same law, and let $I$ be an index on $\{1, 2\}$ that is independent of $(\delta_1, \delta_2)$ and takes both values with positive probability. By Lemma~\ref{lem:select-indep}, $\delta_I$ is independent of $I$, so that $I$ is independent of the family $(\delta_I, \delta_I)$. It selects $\delta_I$ in both families $(\delta_1, \delta_2)$ and $(\delta_I, \delta_I)$. By conditionality, $\delta_1$ and $\delta_2$ both have the validity of $\delta_I$.
+\end{proof}
