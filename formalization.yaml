@@ -53,6 +53,9 @@ status:
     Phase 1 (2026-12-12): 20 headline results stated with sorry, one file each in
     Koning2026Axioms/Kon2026b/, listed in alignment.statements with their blueprint labels;
     the notions of validity and their axioms are in Kon2026b/Defs.lean.
+    Phase 2 (since 2026-12-12): the statements of Theorem 4, Corollary 3 and Propositions 7 and 8
+    are false as frozen, because they miss two conventions of the paper (Kon2026b/Counterexamples.lean);
+    they are blocked until the decisions recorded in notes/statement-corrections.md.
   sorry_count: 20
   sorry_in_definitions: 0
 
@@ -120,7 +123,8 @@ alignment:
     - source: "thm:expected-loss — Theorem 4"
       lean: "Koning2026Axioms.theorem_4"
       module: "Koning2026Axioms.Kon2026b.Theorem4"
-      status: "stated"
+      status: "blocked"
+      blocked: "statement-corrections: Theorem 4"
       relation: "closeMatch"
       note: "Independent selection as closure under kernel mixtures."
     - source: "thm:optimal — Theorem 5"
@@ -138,19 +142,22 @@ alignment:
     - source: "cor:losses-composite — Corollary 3"
       lean: "Koning2026Axioms.corollary_3"
       module: "Koning2026Axioms.Kon2026b.Corollary3"
-      status: "stated"
+      status: "blocked"
+      blocked: "statement-corrections: Corollary 3"
       relation: "broadMatch"
       note: "Any measurable decision space, where the paper has rejection sets."
     - source: "prp:distinct-non-rejections — Proposition 7"
       lean: "Koning2026Axioms.proposition_7"
       module: "Koning2026Axioms.Kon2026b.Proposition7"
-      status: "stated"
+      status: "blocked"
+      blocked: "statement-corrections: Proposition 7"
       relation: "closeMatch"
       note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
     - source: "prp:power — Proposition 8"
       lean: "Koning2026Axioms.proposition_8"
       module: "Koning2026Axioms.Kon2026b.Proposition8"
-      status: "stated"
+      status: "blocked"
+      blocked: "statement-corrections: Proposition 8"
       relation: "closeMatch"
       note: "Assumes the loss of Proposition 7 instead of the axioms."
     - source: "prp:supported — Proposition 2"

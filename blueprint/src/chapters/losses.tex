@@ -3,6 +3,30 @@
 
 Sections 5 and 8 of \cite{Kon26b}.
 
+\begin{lemma}
+\label{lem:expected-loss-axioms}
+\lean{Koning2026Axioms.selectsValid_lintegral_le_one, Koning2026Axioms.selectsInvalid_lintegral_le_one, Koning2026Axioms.stableInvalidity_lintegral_le_one}
+\leanok
+For a loss $L$ that is measurable up to null sets for every probability measure, the expected-loss bound $\int L \, d\mu \le 1$ satisfies independent selection and stability of invalidity.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The expected loss of a mixture is the mean of the expected losses, and an invalid law $\mu$ enters a valid mixture with probability at most $1 / \int L \, d\mu$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:matched-calibration}
+\lean{Koning2026Axioms.lintegral_le_one_iff_measure_le}
+\leanok
+If $L(n_a) < 1$ and $(1 - a) L(n_a) + a L(r_a) = 1$, a level $a$ test has expected loss at most $1$ exactly when it rejects with probability at most $a$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The expected loss is affine in the probability of rejection, and it is $1$ at $a$.
+\end{proof}
+
 \begin{theorem}
 \label{thm:expected-loss}
 \lean{Koning2026Axioms.theorem_4}
@@ -11,7 +35,7 @@ Independent selection and stability of invalidity characterize expected-loss bou
 \end{theorem}
 
 \begin{proof}
-\uses{lem:separation}
+\uses{lem:separation, lem:expected-loss-axioms}
 Separation on the coefficient simplex of each finite set of decisions; stability bounds the score below; independent selection extends to all laws.
 \end{proof}
 
@@ -57,7 +81,7 @@ Distinct non-rejections \cite[Proposition 7]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-\uses{thm:expected-loss}
+\uses{thm:expected-loss, lem:matched-calibration}
 Theorem~\ref{thm:expected-loss} and calibration on $\{n_\alpha, r_\alpha\}$.
 \end{proof}
 

@@ -10,5 +10,17 @@
     },
     "identifiers": {"arxiv": "2605.28429"},
     "version": "v7"
+  },
+  "Kec95": {
+    "uri": "https://doi.org/10.1007/978-1-4612-4190-4",
+    "citation": {
+      "id": "Kec95",
+      "type": "book",
+      "title": "Classical Descriptive Set Theory",
+      "author": [{"family": "Kechris", "given": "Alexander S."}],
+      "publisher": "Springer",
+      "issued": {"date-parts": [[1995]]}
+    },
+    "identifiers": {"doi": "10.1007/978-1-4612-4190-4"}
   }
 }
