@@ -14,7 +14,9 @@ On the evidence space of non-rejections `n_α = (false, α)` and rejections `r_�
 levels `α ∈ (0, 1)`, a notion of validity calibrated to classical `{n_α, r_α}`-valued tests and
 satisfying the axioms of Theorem 4 is exactly an expected-loss bound with a finite loss `L` such
 that `inf_α L(n_α) = 0`, `L(n_α) < 1` and `(1 - α) L(n_α) + α L(r_α) = 1`
-[Kon26b, Proposition 7].
+[Kon26b, Proposition 7]. As in Theorem 4, the axioms include the measurability of the valid indices,
+`MeasurableValidity`, which the paper assumes as a convention. The calibration does not imply it
+(`not_forall_exists_measurable_distinct_loss`).
 
 ## References
 
@@ -29,11 +31,12 @@ open scoped ENNReal
 
 namespace Koning2026Axioms
 
-/-- **Distinct non-rejections** [Kon26b, Proposition 7]. -/
+/-- **Distinct non-rejections** [Kon26b, Proposition 7]. The measurability of the valid indices, a
+convention of the paper, is one of the axioms. -/
 theorem proposition_7 (V : Set (Measure (Bool × Ioo (0 : ℝ) 1))) :
     ((∀ a : Ioo (0 : ℝ) 1, ∀ μ : Measure (Bool × Ioo (0 : ℝ) 1), IsProbabilityMeasure μ →
         μ {(false, a), (true, a)}ᶜ = 0 → (μ ∈ V ↔ μ {(true, a)} ≤ ENNReal.ofReal a)) ∧
-      SelectsValid V ∧ SelectsInvalid V ∧ StableInvalidity V) ↔
+      SelectsValid V ∧ SelectsInvalid V ∧ StableInvalidity V ∧ MeasurableValidity V) ↔
     ∃ L : Bool × Ioo (0 : ℝ) 1 → ℝ≥0∞, Measurable L ∧ (∀ d, L d ≠ ⊤) ∧
       (∀ μ : Measure (Bool × Ioo (0 : ℝ) 1), IsProbabilityMeasure μ →
         (μ ∈ V ↔ ∫⁻ d, L d ∂μ ≤ 1)) ∧

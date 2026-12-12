@@ -22,7 +22,13 @@ axioms on `V`:
   laws is invalid;
 * stability of invalidity [Kon26b, Axiom E6]: `StableInvalidity V`, an invalid law `μ` has
   `maxValidMix V μ < 1`, where `maxValidMix V μ` is the supremal `q ∈ [0, 1]` such that
-  `q μ + (1 - q) ν` is valid for some law `ν` [Kon26b, §5.1].
+  `q μ + (1 - q) ν` is valid for some law `ν` [Kon26b, §5.1];
+* measurability of the valid indices, a standing assumption of the paper (footnote 3 of [Kon26b]):
+  `MeasurableValidity V`, the indices `t` such that `κ t` is valid form a measurable set, for every
+  Markov kernel `κ`.
+
+The index spaces of the mixtures and of the kernels are in the universe of the decision space: the
+proof of the expected-loss representation mixes over pairs of decisions.
 
 For the evidence space of tests at all levels [Kon26b, §2, §4], a decision is represented by its
 e-value: the rejection `r_α` at level `α ∈ (0, 1)` by `1 / α` and the non-rejection `n` by `0`, so
@@ -43,6 +49,8 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 
 namespace Koning2026Axioms
+
+universe u
 
 /-- The e-values of the decisions of the evidence space of tests [Kon26b, §2]: `0` for the
 non-rejection and `1 / α ∈ (1, ∞)` for the rejection at level `α ∈ (0, 1)`. -/
@@ -68,14 +76,14 @@ def SelectsLevel (V : Set (Measure ℝ≥0∞)) : Prop :=
 
 /-- **Independent selection, valid part** [Kon26b, Axiom E3(a)]: mixtures of valid laws over an
 independent index are valid. -/
-def SelectsValid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsValid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∈ V) → κ ∘ₘ ρ ∈ V
 
 /-- **Independent selection, invalid part** [Kon26b, Axiom E3(b)]: mixtures of invalid laws over
 an independent index are invalid. -/
-def SelectsInvalid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsInvalid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∉ V) → κ ∘ₘ ρ ∉ V
 
 /-- The supremal probability `q_δ` with which a law `μ` can be selected as part of a valid
@@ -90,6 +98,13 @@ noncomputable def maxValidMix {D : Type*} [MeasurableSpace D] (V : Set (Measure 
 probability arbitrarily close to `1` in a valid procedure. -/
 def StableInvalidity {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
   ∀ μ : Measure D, IsProbabilityMeasure μ → μ ∉ V → maxValidMix V μ < 1
+
+/-- **Measurability of the valid indices** (footnote 3 of [Kon26b]): for every family of laws that
+depends measurably on an index, the set of the indices whose law is valid is measurable. The paper
+assumes it throughout its Section 5. -/
+def MeasurableValidity {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (κ : Kernel T D), IsMarkovKernel κ →
+    MeasurableSet {t | κ t ∈ V}
 
 /-- A countable family of evidence variables is **comonotone** [Kon26b, Definition 3]: whenever
 one of them strictly prefers an outcome `x` to `y`, every one weakly prefers `x` to `y`. -/

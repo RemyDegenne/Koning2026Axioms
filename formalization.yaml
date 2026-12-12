@@ -53,9 +53,10 @@ status:
     Phase 1 (2026-12-12): 20 headline results stated with sorry, one file each in
     Koning2026Axioms/Kon2026b/, listed in alignment.statements with their blueprint labels;
     the notions of validity and their axioms are in Kon2026b/Defs.lean.
-    Phase 2 (since 2026-12-12): the statements of Theorem 4, Corollary 3 and Propositions 7 and 8
-    are false as frozen, because they miss two conventions of the paper (Kon2026b/Counterexamples.lean);
-    they are blocked until the decisions recorded in notes/statement-corrections.md.
+    Phase 2 (since 2026-12-12): the first versions of Theorem 4, Corollary 3 and Propositions 7 and
+    8 were false, because they missed two conventions of the paper
+    (Kon2026b/Counterexamples.lean). They were corrected on 2026-12-12, with the decisions recorded
+    in notes/statement-corrections.md.
   sorry_count: 20
   sorry_in_definitions: 0
 
@@ -79,7 +80,9 @@ review:
   notes: >-
     The headline statements were checked against arXiv:2605.28429v7 by the agent that wrote them
     (claude-opus-5-5), on 2026-12-12; the user chose agent review. The check found no error in the
-    paper. Comparator checks that the project proves exactly them.
+    paper. Theorem 4, Corollary 3 and Propositions 7 and 8 were corrected on 2026-12-12, after
+    decisions of the user (notes/statement-corrections.md). Comparator checks that the project
+    proves exactly the statements.
 
 alignment:
   namespace: "Koning2026Axioms"
@@ -123,10 +126,9 @@ alignment:
     - source: "thm:expected-loss — Theorem 4"
       lean: "Koning2026Axioms.theorem_4"
       module: "Koning2026Axioms.Kon2026b.Theorem4"
-      status: "blocked"
-      blocked: "statement-corrections: Theorem 4"
+      status: "stated"
       relation: "closeMatch"
-      note: "Independent selection as closure under kernel mixtures."
+      note: "Independent selection as closure under kernel mixtures; the measurability of the set of valid indices, which the paper assumes in footnote 3, is one of the axioms."
     - source: "thm:optimal — Theorem 5"
       lean: "Koning2026Axioms.theorem_5"
       module: "Koning2026Axioms.Kon2026b.Theorem5"
@@ -142,24 +144,21 @@ alignment:
     - source: "cor:losses-composite — Corollary 3"
       lean: "Koning2026Axioms.corollary_3"
       module: "Koning2026Axioms.Kon2026b.Corollary3"
-      status: "blocked"
-      blocked: "statement-corrections: Corollary 3"
+      status: "stated"
       relation: "broadMatch"
-      note: "Any measurable decision space, where the paper has rejection sets."
+      note: "Any countable decision space with measurable singletons, where the paper has the rejection sets of finitely many hypotheses."
     - source: "prp:distinct-non-rejections — Proposition 7"
       lean: "Koning2026Axioms.proposition_7"
       module: "Koning2026Axioms.Kon2026b.Proposition7"
-      status: "blocked"
-      blocked: "statement-corrections: Proposition 7"
+      status: "stated"
       relation: "closeMatch"
-      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); decisions are represented by their e-values."
+      note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); the measurability of the set of valid indices (footnote 3 of the paper) is one of the axioms."
     - source: "prp:power — Proposition 8"
       lean: "Koning2026Axioms.proposition_8"
       module: "Koning2026Axioms.Kon2026b.Proposition8"
-      status: "blocked"
-      blocked: "statement-corrections: Proposition 8"
+      status: "stated"
       relation: "closeMatch"
-      note: "Assumes the loss of Proposition 7 instead of the axioms."
+      note: "Assumes the loss of Proposition 7 instead of the axioms; evidence variables are Markov kernels, for the randomization that the paper allows silently."
     - source: "prp:supported — Proposition 2"
       lean: "Koning2026Axioms.proposition_2"
       module: "Koning2026Axioms.Kon2026b.Proposition2"

@@ -6,7 +6,9 @@ that this repository proves the headline results claimed in [`formalization.yaml
 without having to read or trust the Lean development in `Koning2026Axioms/`.
 
 **Status.** Phase 1 (2026-12-12): every challenge is generated and compiles; none is proved yet,
-and `scripts/comparator-verify.sh` has not been run.
+and `scripts/comparator-verify.sh` has not been run. The challenges of Theorem 4, Corollary 3 and
+Propositions 7 and 8, whose first statements were false, and of Theorem 2, which shares their
+definitions, were regenerated on the same day: see `notes/statement-corrections.md`.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.

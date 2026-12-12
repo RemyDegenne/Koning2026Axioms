@@ -18,7 +18,10 @@ Written 2026-12-12, on LMLExplore `93b50b7`.
 - **A notion of validity under a fixed `P`** is the set `V` of the laws of the valid decision
   variables: this is law invariance [Kon26b, Axioms 1, E1], built in. Independent selection
   [Kon26b, Axioms 3, E3] is closure under mixtures `κ ∘ₘ ρ` of a Markov kernel over an index with
-  law `ρ`, the index type in `Type`. Stability of invalidity [Kon26b, Axiom E6] uses `maxValidMix`.
+  law `ρ`, the index type in the universe of the decision space. Stability of invalidity
+  [Kon26b, Axiom E6] uses `maxValidMix`. The measurability of the set of valid indices, a standing
+  assumption of the paper (footnote 3 of [Kon26b]), is an explicit axiom, `MeasurableValidity`, in
+  Theorem 4 and Proposition 7. Corollary 3 does without it, on a countable decision space.
   All in `Kon2026b/Defs.lean`.
 - **Evidence space of tests** [Kon26b, §2, §4]: a decision is represented by its e-value, `r_α` by
   `1 / α` and `n` by `0`; the decisions are `evidenceValues = {0} ∪ (1, ∞)` in `[0, ∞]`, the order
@@ -29,6 +32,11 @@ Written 2026-12-12, on LMLExplore `93b50b7`.
   law invariance across spaces and quantifies over all probability spaces in `Type`.
 - Where the paper derives a loss from the axioms and then uses it (Corollary 2, Proposition 8),
   the statement assumes the loss directly, so that no hypothesis goes unused.
+- **Randomization** [Kon26b, §2]: the evidence variables of Proposition 8 are Markov kernels from
+  the data to the decisions, because the paper enlarges the probability space when it needs to
+  randomize.
+- The last two choices, and the universe of the index types, were made after phase 1: see
+  `notes/statement-corrections.md`.
 
 ## Chapters and areas
 

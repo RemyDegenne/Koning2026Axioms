@@ -15,6 +15,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
 namespace Koning2026Axioms
 end Koning2026Axioms
 
@@ -24,23 +26,24 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
 
-/-- **Power and non-rejections** [Kon26b, Proposition 8]. -/
+/-- **Power and non-rejections** [Kon26b, Proposition 8], for randomized evidence variables. The
+finiteness of `L` is not assumed, since `hcal` implies it. -/
 theorem proposition_8 {Ω : Type*} {mΩ : MeasurableSpace Ω} {P Q : Measure Ω}
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] {L : Bool × Ioo (0 : ℝ) 1 → ℝ≥0∞}
-    (hL : Measurable L) (hfin : ∀ d, L d ≠ ⊤) (hinf : ⨅ a, L (false, a) = 0)
+    (hL : Measurable L) (hinf : ⨅ a, L (false, a) = 0)
     (hcal : ∀ a : Ioo (0 : ℝ) 1, L (false, a) < 1 ∧
       ENNReal.ofReal (1 - a) * L (false, a) + ENNReal.ofReal a * L (true, a) = 1)
     (hdist : ∀ b c : Ioo (0 : ℝ) 1, b ≠ c → L (false, b) ≠ L (false, c)) (α : Ioo (0 : ℝ) 1)
-    {e : Ω → Bool × Ioo (0 : ℝ) 1} (he : Measurable e) (heP : ∫⁻ x, L (e x) ∂P ≤ 1)
-    (hmax : ∀ e' : Ω → Bool × Ioo (0 : ℝ) 1, Measurable e' → ∫⁻ x, L (e' x) ∂P ≤ 1 →
-      Q {x | e' x = (true, α)} ≤ Q {x | e x = (true, α)})
-    (hlt : Q {x | e x = (true, α)} < 1) :
+    {κ : Kernel Ω (Bool × Ioo (0 : ℝ) 1)} [IsMarkovKernel κ] (hκ : ∫⁻ d, L d ∂(κ ∘ₘ P) ≤ 1)
+    (hmax : ∀ η : Kernel Ω (Bool × Ioo (0 : ℝ) 1), IsMarkovKernel η →
+      ∫⁻ d, L d ∂(η ∘ₘ P) ≤ 1 → (η ∘ₘ Q) {(true, α)} ≤ (κ ∘ₘ Q) {(true, α)})
+    (hlt : (κ ∘ₘ Q) {(true, α)} < 1) :
     (∃! b : Ioo (0 : ℝ) 1, L (false, b) = 0) ∧
-      ∀ e' : Ω → Bool × Ioo (0 : ℝ) 1, Measurable e' → ∫⁻ x, L (e' x) ∂P ≤ 1 →
-        Q {x | e' x = (true, α)} = Q {x | e x = (true, α)} →
+      ∀ η : Kernel Ω (Bool × Ioo (0 : ℝ) 1), IsMarkovKernel η → ∫⁻ d, L d ∂(η ∘ₘ P) ≤ 1 →
+        (η ∘ₘ Q) {(true, α)} = (κ ∘ₘ Q) {(true, α)} →
         ∃ b : Ioo (0 : ℝ) 1, L (false, b) = 0 ∧
-          (∀ᵐ x ∂P, e' x = (false, b) ∨ e' x = (true, α)) ∧
-          ∀ᵐ x ∂Q, e' x = (false, b) ∨ e' x = (true, α) := sorry
+          (∀ᵐ d ∂(η ∘ₘ P), d = (false, b) ∨ d = (true, α)) ∧
+          ∀ᵐ d ∂(η ∘ₘ Q), d = (false, b) ∨ d = (true, α) := sorry
 
 end Koning2026Axioms
 end

@@ -15,6 +15,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
 namespace Koning2026Axioms
 end Koning2026Axioms
 
@@ -23,17 +25,18 @@ end Koning2026Axioms
 open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
+universe u
 
 /-- **Independent selection, valid part** [Kon26b, Axiom E3(a)]: mixtures of valid laws over an
 independent index are valid. -/
-def SelectsValid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsValid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∈ V) → κ ∘ₘ ρ ∈ V
 
 /-- **Independent selection, invalid part** [Kon26b, Axiom E3(b)]: mixtures of invalid laws over
 an independent index are invalid. -/
-def SelectsInvalid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsInvalid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∉ V) → κ ∘ₘ ρ ∉ V
 
 /-- The supremal probability `q_δ` with which a law `μ` can be selected as part of a valid
@@ -58,8 +61,9 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
 
-/-- **Expected-loss guarantees** [Kon26b, Corollary 3]. -/
-theorem corollary_3 {D Hyp : Type*} [MeasurableSpace D] (V : Hyp → Set (Measure D)) :
+/-- **Expected-loss guarantees** [Kon26b, Corollary 3], for a countable decision space. -/
+theorem corollary_3 {D Hyp : Type*} [Countable D] [MeasurableSpace D]
+    [MeasurableSingletonClass D] (V : Hyp → Set (Measure D)) :
     (∀ P, SelectsValid (V P) ∧ SelectsInvalid (V P) ∧ StableInvalidity (V P)) ↔
       ∃ L : Hyp → D → ℝ≥0∞, (∀ P, Measurable (L P)) ∧
         ∀ P (μ : Measure D), IsProbabilityMeasure μ → (μ ∈ V P ↔ ∫⁻ d, L P d ∂μ ≤ 1) := sorry

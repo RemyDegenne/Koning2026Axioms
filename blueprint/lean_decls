@@ -3,6 +3,11 @@ Koning2026Axioms.corollary_1
 Koning2026Axioms.theorem_2
 Koning2026Axioms.theorem_3
 Koning2026Axioms.proposition_1
+Koning2026Axioms.selectsValid_lintegral_le_one
+Koning2026Axioms.selectsInvalid_lintegral_le_one
+Koning2026Axioms.stableInvalidity_lintegral_le_one
+Koning2026Axioms.measurableValidity_lintegral_le_one
+Koning2026Axioms.lintegral_le_one_iff_measure_le
 Koning2026Axioms.theorem_4
 Koning2026Axioms.theorem_5
 Koning2026Axioms.corollary_2
@@ -18,3 +23,4 @@ Koning2026Axioms.corollary_5
 Koning2026Axioms.proposition_6
 Koning2026Axioms.theorem_6
 Koning2026Axioms.proposition_9
+MeasureTheory.exists_analyticSet_not_measurableSet

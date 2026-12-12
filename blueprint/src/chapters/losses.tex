@@ -5,14 +5,14 @@ Sections 5 and 8 of \cite{Kon26b}.
 
 \begin{lemma}
 \label{lem:expected-loss-axioms}
-\lean{Koning2026Axioms.selectsValid_lintegral_le_one, Koning2026Axioms.selectsInvalid_lintegral_le_one, Koning2026Axioms.stableInvalidity_lintegral_le_one}
+\lean{Koning2026Axioms.selectsValid_lintegral_le_one, Koning2026Axioms.selectsInvalid_lintegral_le_one, Koning2026Axioms.stableInvalidity_lintegral_le_one, Koning2026Axioms.measurableValidity_lintegral_le_one}
 \leanok
-For a loss $L$ that is measurable up to null sets for every probability measure, the expected-loss bound $\int L \, d\mu \le 1$ satisfies independent selection and stability of invalidity.
+For a loss $L$ that is measurable up to null sets for every probability measure, the expected-loss bound $\int L \, d\mu \le 1$ satisfies independent selection and stability of invalidity. If $L$ is measurable, the set of the indices $t$ such that $\int L \, d\kappa_t \le 1$ is measurable for every Markov kernel $\kappa$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-The expected loss of a mixture is the mean of the expected losses, and an invalid law $\mu$ enters a valid mixture with probability at most $1 / \int L \, d\mu$.
+The expected loss of a mixture is the mean of the expected losses, and an invalid law $\mu$ enters a valid mixture with probability at most $1 / \int L \, d\mu$. The map $t \mapsto \int L \, d\kappa_t$ is measurable.
 \end{proof}
 
 \begin{lemma}
@@ -31,12 +31,12 @@ The expected loss is affine in the probability of rejection, and it is $1$ at $a
 \label{thm:expected-loss}
 \lean{Koning2026Axioms.theorem_4}
 \leanok
-Independent selection and stability of invalidity characterize expected-loss bounds; the normalized loss is unique \cite[Theorem 4]{Kon26b}.
+Independent selection, stability of invalidity and the measurability of the set of valid indices of every Markov kernel characterize the expected-loss bounds with a measurable loss; the normalized loss is unique \cite[Theorem 4]{Kon26b}. The paper assumes the measurability in a footnote; without it the loss may be non-measurable.
 \end{theorem}
 
 \begin{proof}
 \uses{lem:separation, lem:expected-loss-axioms}
-Separation on the coefficient simplex of each finite set of decisions; stability bounds the score below; independent selection extends to all laws.
+Separation on the coefficient simplex of each finite set of decisions; stability bounds the score below; the measurability of the valid indices gives that of the score; independent selection extends to all laws.
 \end{proof}
 
 \begin{theorem}
@@ -65,19 +65,19 @@ $\alpha(d) = 1/L(d)$, attained by mixing with $n$.
 \label{cor:losses-composite}
 \lean{Koning2026Axioms.corollary_3}
 \leanok
-Expected-loss guarantees for every member of a hypothesis \cite[Corollary 3]{Kon26b}.
+Expected-loss guarantees for every member of a hypothesis, for a countable decision space with measurable singletons \cite[Corollary 3]{Kon26b}. The measurability of the valid indices is not assumed.
 \end{corollary}
 
 \begin{proof}
 \uses{thm:expected-loss}
-Theorem~\ref{thm:expected-loss} for every member.
+The proof of Theorem~\ref{thm:expected-loss} for every member. It uses the measurability of the valid indices only to get a measurable loss, and every loss on a countable space is measurable.
 \end{proof}
 
 \begin{proposition}
 \label{prp:distinct-non-rejections}
 \lean{Koning2026Axioms.proposition_7}
 \leanok
-Distinct non-rejections \cite[Proposition 7]{Kon26b}.
+Distinct non-rejections, with the axioms of Theorem~\ref{thm:expected-loss} \cite[Proposition 7]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
@@ -89,10 +89,10 @@ Theorem~\ref{thm:expected-loss} and calibration on $\{n_\alpha, r_\alpha\}$.
 \label{prp:power}
 \lean{Koning2026Axioms.proposition_8}
 \leanok
-Power and non-rejections \cite[Proposition 8]{Kon26b}.
+Power and non-rejections, for randomized evidence variables: Markov kernels $\kappa$ from the data to the decisions, with laws $\kappa \circ P$ and $\kappa \circ Q$ \cite[Proposition 8]{Kon26b}.
 \end{proposition}
 
 \begin{proof}
-An optimal evidence variable uses the non-rejection of smallest loss.
+An optimal evidence variable uses the non-rejection of smallest loss. Otherwise, replacing its other decisions by a non-rejection of smaller loss leaves room for an additional rejection by an independent Bernoulli variable, which increases the power.
 \end{proof}
 

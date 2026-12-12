@@ -15,6 +15,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
 namespace Koning2026Axioms
 end Koning2026Axioms
 
@@ -23,17 +25,18 @@ end Koning2026Axioms
 open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
+universe u
 
 /-- **Independent selection, valid part** [Kon26b, Axiom E3(a)]: mixtures of valid laws over an
 independent index are valid. -/
-def SelectsValid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsValid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∈ V) → κ ∘ₘ ρ ∈ V
 
 /-- **Independent selection, invalid part** [Kon26b, Axiom E3(b)]: mixtures of invalid laws over
 an independent index are invalid. -/
-def SelectsInvalid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsInvalid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∉ V) → κ ∘ₘ ρ ∉ V
 
 /-- The supremal probability `q_δ` with which a law `μ` can be selected as part of a valid
@@ -49,6 +52,13 @@ probability arbitrarily close to `1` in a valid procedure. -/
 def StableInvalidity {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
   ∀ μ : Measure D, IsProbabilityMeasure μ → μ ∉ V → maxValidMix V μ < 1
 
+/-- **Measurability of the valid indices** (footnote 3 of [Kon26b]): for every family of laws that
+depends measurably on an index, the set of the indices whose law is valid is measurable. The paper
+assumes it throughout its Section 5. -/
+def MeasurableValidity {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (κ : Kernel T D), IsMarkovKernel κ →
+    MeasurableSet {t | κ t ∈ V}
+
 end Koning2026Axioms
 end
 
@@ -58,12 +68,13 @@ open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
 
-/-- **The expected-loss representation** [Kon26b, Theorem 4]. -/
+/-- **The expected-loss representation** [Kon26b, Theorem 4]. The measurability of the valid
+indices, a convention of the paper, is one of the axioms. -/
 theorem theorem_4 {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) :
-    (SelectsValid V ∧ SelectsInvalid V ∧ StableInvalidity V ↔
+    (SelectsValid V ∧ SelectsInvalid V ∧ StableInvalidity V ∧ MeasurableValidity V ↔
       ∃ L : D → ℝ≥0∞, Measurable L ∧
         ∀ μ : Measure D, IsProbabilityMeasure μ → (μ ∈ V ↔ ∫⁻ d, L d ∂μ ≤ 1)) ∧
-    (SelectsValid V → SelectsInvalid V → StableInvalidity V →
+    (SelectsValid V → SelectsInvalid V → StableInvalidity V → MeasurableValidity V →
       (∃ μ₀ : Measure D, IsProbabilityMeasure μ₀ ∧ 0 < maxValidMix V μ₀ ∧
         maxValidMix V μ₀ < 1) →
       ∃! L : D → ℝ≥0∞, Measurable L ∧ ⨅ d, L d = 0 ∧

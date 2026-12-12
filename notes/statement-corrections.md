@@ -2,11 +2,12 @@
 
 Errors found in the project's own headline statements after phase 1, where the paper is right. Each
 entry gives the frozen statement, the problem, the evidence, when it was found and the user's
-decision. The results are `blocked` in `formalization.yaml` until `/lml:formalize-paper decide`.
+decision.
 
 The Lean checks are in `Koning2026Axioms/Kon2026b/Counterexamples.lean`. Each lemma there negates the
-frozen statement at one instance, and gives `False` from the frozen declaration (checked in a scratch
-file); they use no `sorry` and only the standard axioms.
+first frozen statement at one instance, and gave `False` from the declaration of that time (checked in
+a scratch file); they use no `sorry` and only the standard axioms. The decisions were made on
+2026-12-12, and the commit that records them here applies them.
 
 ## Theorem 4: measurability of the valid indices
 
@@ -22,11 +23,24 @@ file); they use no `sorry` and only the standard axioms.
   `s = {d | L' d ≤ 1}`, which is not measurable.
 - **Suggested correction:** add to the axioms, on the left of the equivalence and in the hypotheses of
   the uniqueness part, that `{t | κ t ∈ V}` is measurable for every Markov kernel `κ : Kernel T D`.
-  A measurable loss satisfies it. Another point to settle at the same time, not checked in Lean:
+  A measurable loss satisfies it. Another point to settle at the same time:
   `SelectsValid` and `SelectsInvalid` take the index `T` in `Type` while `D` is in any universe, and
   the paper's proof takes indices in `D` and `D × D`; `T` and `D` should be in the same universe.
 - **Found:** round of 2026-12-12, on commit 2ffa174.
-- **Decision:** pending.
+- **Second problem, universes:** the index spaces `T` of `SelectsValid` and `SelectsInvalid` were in
+  `Type` and `D` in any universe. The statement is then false for `D` in `Type 1`, even with the
+  measurability of the valid indices for `T` in `Type`. This is an argument on paper, not checked in
+  Lean. Call a set small if it is in bijection with a type in `Type`. Let `D` be `Ordinal.{0}` with
+  the σ-algebra of the sets that are small or have a small complement, let `s` be such that neither
+  `s` nor `sᶜ` is small, and let `μ` be valid when `μ A = 0` for every small `A ⊆ sᶜ`. A union of
+  small sets over an index in `Type` is small, so for a kernel `κ` with index in `Type` there is one
+  small `A ⊆ sᶜ` with `κ t A > 0` for every `t` such that `κ t` is invalid. The axioms follow. A
+  measurable loss `L` would give `s = {d | L d ≤ 1}`, which is not measurable.
+- **Decision** (2026-12-12): add the measurability of the valid indices to the axioms, as
+  `MeasurableValidity`, on the left of the equivalence and in the hypotheses of the uniqueness part.
+  Put the index spaces of `SelectsValid`, `SelectsInvalid` and `MeasurableValidity` in the universe of
+  `D`. The second change affects the definitions that Theorem 2 uses, at the universe of `[0, ∞]`,
+  where they are the same as before: its statement is unchanged, and its challenge is regenerated.
 
 ## Corollary 3: measurability of the valid indices
 
@@ -36,7 +50,10 @@ file); they use no `sorry` and only the standard axioms.
   Theorem 4 with one hypothesis.
 - **Suggested correction:** that of Theorem 4, for every `V P`.
 - **Found:** round of 2026-12-12, on commit 2ffa174.
-- **Decision:** pending.
+- **Decision** (2026-12-12): state the result for a countable decision space with measurable
+  singletons, without `MeasurableValidity`. It contains the case of the paper, where the decisions are
+  the sets of rejected hypotheses among finitely many, and assumes only the axioms of the paper. Every
+  loss on such a space is measurable. The general case is Theorem 4 for every `V P`.
 
 ## Proposition 7: measurability of the valid indices
 
@@ -52,7 +69,7 @@ file); they use no `sorry` and only the standard axioms.
 - **Suggested correction:** that of Theorem 4. Here the decision space is in `Type`, so the
   universes agree.
 - **Found:** round of 2026-12-12, on commit 2ffa174.
-- **Decision:** pending.
+- **Decision** (2026-12-12): add `MeasurableValidity V` to the axioms, as in Theorem 4.
 
 ## Proposition 8: auxiliary randomization
 
@@ -69,4 +86,7 @@ file); they use no `sorry` and only the standard axioms.
   `e' : Ω → Bool × Ioo 0 1` by the Markov kernels `κ : Kernel Ω (Bool × Ioo 0 1)`, with expected loss
   `∫⁻ x, ∫⁻ d, L d ∂κ x ∂P ≤ 1` and power `∫⁻ x, κ x {(true, α)} ∂Q`. It needs no assumption on `Ω`.
 - **Found:** round of 2026-12-12, on commit 2ffa174.
-- **Decision:** pending.
+- **Decision** (2026-12-12): more general than the suggestion, all the evidence variables are Markov
+  kernels `κ : Kernel Ω (Bool × Ioo 0 1)`, the optimal one and the other maximizers included, through
+  their laws `κ ∘ₘ P` and `κ ∘ₘ Q`. A function `e` on `Ω` is the kernel `Kernel.deterministic e`. The
+  hypothesis that `L` is finite is dropped, since the calibration hypothesis implies it.

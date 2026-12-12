@@ -15,6 +15,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
 namespace Koning2026Axioms
 end Koning2026Axioms
 
@@ -23,6 +25,7 @@ end Koning2026Axioms
 open MeasureTheory ProbabilityTheory Set
 open scoped ENNReal
 namespace Koning2026Axioms
+universe u
 
 /-- The e-values of the decisions of the evidence space of tests [Kon26b, §2]: `0` for the
 non-rejection and `1 / α ∈ (1, ∞)` for the rejection at level `α ∈ (0, 1)`. -/
@@ -40,14 +43,14 @@ def ExtendsClassicalTesting (V : Set (Measure ℝ≥0∞)) : Prop :=
 
 /-- **Independent selection, valid part** [Kon26b, Axiom E3(a)]: mixtures of valid laws over an
 independent index are valid. -/
-def SelectsValid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsValid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∈ V) → κ ∘ₘ ρ ∈ V
 
 /-- **Independent selection, invalid part** [Kon26b, Axiom E3(b)]: mixtures of invalid laws over
 an independent index are invalid. -/
-def SelectsInvalid {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
-  ∀ (T : Type) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
+def SelectsInvalid {D : Type u} [MeasurableSpace D] (V : Set (Measure D)) : Prop :=
+  ∀ (T : Type u) [MeasurableSpace T] (ρ : Measure T) (κ : Kernel T D), IsProbabilityMeasure ρ →
     IsMarkovKernel κ → (∀ t, κ t ∉ V) → κ ∘ₘ ρ ∉ V
 
 end Koning2026Axioms

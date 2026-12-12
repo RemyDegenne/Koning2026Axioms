@@ -16,7 +16,8 @@ selection (`SelectsValid`, `SelectsInvalid`) and stability of invalidity (`Stabl
 expected loss of a mixture is the mean of the expected losses, and an invalid law `μ` enters a
 valid mixture with probability at most `(∫⁻ L ∂μ)⁻¹ < 1`. This is the converse part of Theorem 4 of
 [Kon26b]. It does not need `L` to be measurable: measurability up to null sets, for every
-probability measure, is enough.
+probability measure, is enough. For a measurable `L`, the sets of valid indices are also measurable
+(`MeasurableValidity`).
 
 ## References
 
@@ -67,6 +68,11 @@ lemma stableInvalidity_lintegral_le_one (L : D → ℝ≥0∞) :
   rintro ⟨ν, -, h⟩
   rw [mem_ofPred_eq, lintegral_add_measure, lintegral_smul_measure] at h
   exact ENNReal.le_inv_iff_mul_le.2 (le_self_add.trans h)
+
+/-- The indices whose law has expected loss at most `1` form a measurable set. -/
+lemma measurableValidity_lintegral_le_one (hL : Measurable L) :
+    MeasurableValidity {μ | ∫⁻ d, L d ∂μ ≤ 1} :=
+  fun _ _ _ _ ↦ measurableSet_le hL.lintegral_kernel measurable_const
 
 /-- **Calibration on matched pairs**: for a loss on distinct non-rejections with
 `(1 - a) L(n_a) + a L(r_a) = 1` and `L(n_a) < 1`, a level `a` test has expected loss at most `1`

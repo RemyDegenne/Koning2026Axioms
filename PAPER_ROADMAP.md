@@ -44,13 +44,15 @@ Paper: RemyDegenne/Koning2026Axioms · LMLExplore 93b50b7a82d5 · LMLRoadmaps 46
 - R5: for Theorem 4 (`lem:separation`). LMLExplore has the faces of a convex set
   (`LMLExplore/Analysis/Convex/Face.lean`, `Convex.exists_forall_sub_mem_faceDirection`) and Mathlib
   the separation theorem. The face is needed: the scores of [Kon26b] take the value `∞` outside it.
-- R6, R7: they refute four frozen statements, see `notes/statement-corrections.md`. R7 is in
+- R6, R7: they refute the first versions of four statements, see `notes/statement-corrections.md`. R7 is in
   Tau Ceti. Identification excludes results that rest on a non-Borel analytic set from its scope.
 - R8, R9: for Theorem 6, in Mathlib; `UnitAddCircle.measurePreserving_mk` links the circle to the
   unit interval. The quantile function is not needed.
 - R10, R12: in Mathlib, for Proposition 9 and Corollary 5.
-- R13: the statements of Theorem 4, Corollary 3 and Propositions 7–8 are blocked; R3, R5 and R14 are
-  needed for every corrected form of Theorem 4.
+- R13: the statements of Theorem 4, Corollary 3 and Propositions 7–8 were corrected on 2026-12-12;
+  R3, R5 and R14 are needed for Theorem 4 and Corollary 3. Corollary 3 does not assume the
+  measurability of the valid indices: keep the construction of the score separate from its
+  measurability.
 
 ## Proposed targets
 

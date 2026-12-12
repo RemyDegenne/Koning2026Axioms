@@ -14,8 +14,9 @@ import TauCeti.MeasureTheory.MeasurableSpace.Analytic
 /-!
 # Counterexamples to four headline statements, as frozen at the end of phase 1
 
-Four headline statements miss a convention that the paper states, and are false without it. The
-paper's results are not affected. See `notes/statement-corrections.md`.
+The first versions of four headline statements missed a convention that the paper states, and are
+false without it. The paper's results are not affected, and the headline statements have been
+corrected. See `notes/statement-corrections.md`.
 
 * **Measurability of the valid indices.** [Kon26b, §5] assumes, in a footnote, that for every
   jointly measurable family `(e_t)` of decision variables the set of the `t` such that `e_t` is
