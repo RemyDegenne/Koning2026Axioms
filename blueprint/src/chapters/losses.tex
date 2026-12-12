@@ -5,7 +5,7 @@ Sections 5 and 8 of \cite{Kon26b}.
 
 \begin{lemma}
 \label{lem:expected-loss-axioms}
-\lean{Koning2026Axioms.selectsValid_lintegral_le_one, Koning2026Axioms.selectsInvalid_lintegral_le_one, Koning2026Axioms.stableInvalidity_lintegral_le_one, Koning2026Axioms.measurableValidity_lintegral_le_one}
+\lean{Koning2026Axioms.selectsValid_lintegral_le_one, Koning2026Axioms.selectsInvalid_lintegral_le_one, Koning2026Axioms.stableInvalidity_lintegral_le_one, Koning2026Axioms.measurableValidity_lintegral_le_one, Koning2026Axioms.axioms_of_forall_mem_iff_lintegral_le_one}
 \leanok
 For a loss $L$ that is measurable up to null sets for every probability measure, the expected-loss bound $\int L \, d\mu \le 1$ satisfies independent selection and stability of invalidity. If $L$ is measurable, the set of the indices $t$ such that $\int L \, d\kappa_t \le 1$ is measurable for every Markov kernel $\kappa$.
 \end{lemma}
@@ -27,6 +27,121 @@ If $L(n_a) < 1$ and $(1 - a) L(n_a) + a L(r_a) = 1$, a level $a$ test has expect
 The expected loss is affine in the probability of rejection, and it is $1$ at $a$.
 \end{proof}
 
+\begin{definition}
+\label{def:score}
+\lean{Koning2026Axioms.IsScore, Koning2026Axioms.IsReferencePair}
+\leanok
+Let $V$ be a set of laws on the decision space. A \emph{score} of $V$ on a set $S$ of decisions is a set $J$ of decisions and $g : D \to \R$ such that a law on two points of $S$ is in $V$ exactly when it is carried by $J$ with a nonpositive mean of $g$. A \emph{reference pair} $(a, b)$ is a pair of decisions with $\delta_b \notin V$ and $p \delta_a + (1 - p) \delta_b \in V$ for some $p < 1$.
+\end{definition}
+
+The score is the one of \cite[Appendix E]{Kon26b} minus $1$, and is infinite outside $J$.
+
+\begin{lemma}
+\label{lem:score-finite}
+\uses{def:score}
+\lean{Koning2026Axioms.SelectsValid.exists_isScore}
+\leanok
+Under independent selection and stability of invalidity, $V$ has a score on every finite set of decisions.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:separation}
+\leanok
+Independent selection makes the weights of the valid mixtures, and those of the invalid ones, convex subsets of the simplex. If the weights $(1 - s) p + s q$ are valid for every $s \in (0, 1]$, the law of weights $p$ enters valid mixtures with probability arbitrarily close to $1$, hence is valid by stability of invalidity. Lemma~\ref{lem:separation} applies.
+\end{proof}
+
+\begin{lemma}
+\label{lem:score-unique}
+\uses{def:score}
+\lean{Koning2026Axioms.IsScore.eq_of_mem}
+\leanok
+Two scores of $V$ on $S$ with $g(a) = g'(a) = -1$, for some $a \in S \cap J \cap J'$, are equal on $S$ if $g(b) > 0$ for some $b \in S \cap J$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $d \in J$ with $g(d) \ge 0$, the mixture of $d$ and $a$ with mean score $0$ is valid, which gives $d \in J'$ and $g'(d) \le g(d)$. For $g(d) < 0$, mix $d$ with $b$ instead. Exchange the two scores.
+\end{proof}
+
+\begin{lemma}
+\label{lem:score-univ}
+\uses{def:score}
+\lean{Koning2026Axioms.SelectsValid.exists_isScore_univ}
+\leanok
+Under independent selection and stability of invalidity, if $V$ has a reference pair $(a, b)$, then it has a score on all the decisions with $g(a) = -1$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:score-finite, lem:score-unique}
+\leanok
+Take for $g(d)$ the normalized score of $d$ on $\{a, b, d\}$. By uniqueness, the normalized score on $\{a, b, d, d'\}$ extends those on $\{a, b, d\}$ and $\{a, b, d'\}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:score-bounded}
+\uses{def:score}
+\lean{Koning2026Axioms.StableInvalidity.exists_forall_le_score}
+\leanok
+Under stability of invalidity, a score on all the decisions is bounded below on $J$ if some $b \in J$ is invalid.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For some $p < 1$, $p \delta_b + (1 - p) \delta_d$ is invalid for every $d$, hence $p g(b) + (1 - p) g(d) > 0$ for every $d \in J$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:score-measurable}
+\uses{def:score}
+\lean{Koning2026Axioms.IsScore.measurableSet_le}
+\leanok
+If the sets of valid indices are measurable, the sets $\{d \in J : g(d) \le z\}$ are measurable for the score $g$ of Lemma~\ref{lem:score-univ}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+As in the proof of Lemma~\ref{lem:score-unique}, $d \in J$ and $g(d) \le z$ hold exactly when a mixture of $d$ with $a$ or with $b$, of weights that depend on $z$ only, is valid.
+\end{proof}
+
+\begin{lemma}
+\label{lem:loss-two-points}
+\lean{Koning2026Axioms.SelectsValid.exists_loss_bernoulliMeasure}
+\leanok
+Under independent selection and stability of invalidity, there is a loss $L : D \to [0, \infty]$ such that a law on two points is valid exactly when its expected loss is at most $1$. If $L$ is not infinite everywhere, $\inf L = 0$. If the sets of valid indices are measurable, $L$ is measurable.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:score-univ, lem:score-bounded, lem:score-measurable}
+\leanok
+If there is a reference pair, $L = 1 + g / c$ on $J$ and $L = \infty$ elsewhere, with $-c = \inf_J g \le -1$. Otherwise, $L = 0$ on the valid decisions and $L = \infty$ on the others.
+\end{proof}
+
+\begin{lemma}
+\label{lem:loss-all-laws}
+\lean{Koning2026Axioms.SelectsValid.mem_iff_lintegral_le_one}
+\leanok
+Under independent selection, if a measurable loss represents validity on the laws on two points, it represents validity on all laws.
+\end{lemma}
+
+\begin{proof}
+\uses{cor:mean-bound-decomposition}
+\leanok
+A law is a mixture of laws on two points that all satisfy the expected-loss bound or all violate it, by Corollary~\ref{cor:mean-bound-decomposition}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:loss-unique}
+\lean{Koning2026Axioms.eq_of_forall_mem_iff_lintegral_le_one}
+\leanok
+If some law $\mu$ has $0 < q_\mu < 1$, two measurable losses with infimum $0$ that represent the same notion of validity are equal.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:score-unique}
+\leanok
+A loss $L$ gives the score $L - 1$, finite where $L$ is. As $1 < \int L \, d\mu < \infty$, there are $a$ and $b$ with $L(a) < 1 < L(b) < \infty$, which form a reference pair. By Lemma~\ref{lem:score-unique}, $L - 1 = k (L' - 1)$ for some $k > 0$. The infima give $k = 1$.
+\end{proof}
+
 \begin{theorem}
 \label{thm:expected-loss}
 \lean{Koning2026Axioms.theorem_4}
@@ -35,8 +150,9 @@ Independent selection, stability of invalidity and the measurability of the set 
 \end{theorem}
 
 \begin{proof}
-\uses{lem:separation, lem:expected-loss-axioms}
-Separation on the coefficient simplex of each finite set of decisions; stability bounds the score below; the measurability of the valid indices gives that of the score; independent selection extends to all laws.
+\uses{lem:loss-two-points, lem:loss-all-laws, lem:loss-unique, lem:expected-loss-axioms}
+\leanok
+Separation on the simplex of each finite set of decisions gives a score. Stability bounds it below, so that it gives a nonnegative loss, and the measurability of the valid indices makes it measurable. Independent selection extends the representation to all laws.
 \end{proof}
 
 \begin{theorem}
@@ -47,6 +163,7 @@ Optimal decision variables from optimal e-variables, for nonnegative utilities \
 \end{theorem}
 
 \begin{proof}
+\leanok
 $\delta^*$ is valid as $L(\delta^*) \le e^*$; every valid $\delta$ gives the e-variable $L(\delta)$.
 \end{proof}
 
@@ -54,10 +171,11 @@ $\delta^*$ is valid as $L(\delta^*) \le e^*$; every valid $\delta$ gives the e-v
 \label{cor:recovered-calibration}
 \lean{Koning2026Axioms.corollary_2}
 \leanok
-Recovering calibration to classical testing \cite[Corollary 2]{Kon26b}.
+Recovering calibration to classical testing \cite[Corollary 2]{Kon26b}. The hypotheses $0 < \alpha(d) < 1$ are not needed.
 \end{corollary}
 
 \begin{proof}
+\leanok
 $\alpha(d) = 1/L(d)$, attained by mixing with $n$.
 \end{proof}
 
@@ -69,7 +187,8 @@ Expected-loss guarantees for every member of a hypothesis, for a countable decis
 \end{corollary}
 
 \begin{proof}
-\uses{thm:expected-loss}
+\uses{lem:loss-two-points, lem:loss-all-laws, lem:expected-loss-axioms}
+\leanok
 The proof of Theorem~\ref{thm:expected-loss} for every member. It uses the measurability of the valid indices only to get a measurable loss, and every loss on a countable space is measurable.
 \end{proof}
 
@@ -81,7 +200,8 @@ Distinct non-rejections, with the axioms of Theorem~\ref{thm:expected-loss} \cit
 \end{proposition}
 
 \begin{proof}
-\uses{thm:expected-loss, lem:matched-calibration}
+\uses{thm:expected-loss, lem:matched-calibration, lem:expected-loss-axioms}
+\leanok
 Theorem~\ref{thm:expected-loss} and calibration on $\{n_\alpha, r_\alpha\}$.
 \end{proof}
 
@@ -93,6 +213,7 @@ Power and non-rejections, for randomized evidence variables: Markov kernels $\ka
 \end{proposition}
 
 \begin{proof}
+\leanok
 An optimal evidence variable uses the non-rejection of smallest loss. Otherwise, replacing its other decisions by a non-rejection of smaller loss leaves room for an additional rejection by an independent Bernoulli variable, which increases the power.
 \end{proof}
 

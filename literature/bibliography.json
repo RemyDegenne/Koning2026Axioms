@@ -22,5 +22,17 @@
       "issued": {"date-parts": [[1995]]}
     },
     "identifiers": {"doi": "10.1007/978-1-4612-4190-4"}
+  },
+  "Roc70": {
+    "uri": "https://doi.org/10.1515/9781400873173",
+    "citation": {
+      "id": "Roc70",
+      "type": "book",
+      "title": "Convex Analysis",
+      "author": [{"family": "Rockafellar", "given": "R. Tyrrell"}],
+      "publisher": "Princeton University Press",
+      "issued": {"date-parts": [[1970]]}
+    },
+    "identifiers": {"doi": "10.1515/9781400873173"}
   }
 }

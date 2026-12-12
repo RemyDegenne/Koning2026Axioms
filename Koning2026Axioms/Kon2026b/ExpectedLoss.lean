@@ -74,6 +74,28 @@ lemma measurableValidity_lintegral_le_one (hL : Measurable L) :
     MeasurableValidity {μ | ∫⁻ d, L d ∂μ ≤ 1} :=
   fun _ _ _ _ ↦ measurableSet_le hL.lintegral_kernel measurable_const
 
+/-- **Expected-loss bounds satisfy the axioms**: a notion of validity that is given on the laws by
+`∫⁻ L ∂μ ≤ 1`, for a measurable loss `L`, satisfies independent selection, stability of invalidity
+and the measurability of the valid indices. One direction of the first part of
+[Kon26b, Theorem 4]. -/
+lemma axioms_of_forall_mem_iff_lintegral_le_one {V : Set (Measure D)} (hL : Measurable L)
+    (hV : ∀ μ : Measure D, IsProbabilityMeasure μ → (μ ∈ V ↔ ∫⁻ d, L d ∂μ ≤ 1)) :
+    SelectsValid V ∧ SelectsInvalid V ∧ StableInvalidity V ∧ MeasurableValidity V := by
+  have hL' (μ : Measure D) (_ : IsProbabilityMeasure μ) : AEMeasurable L μ := hL.aemeasurable
+  refine ⟨fun T _ ρ κ _ _ h ↦ ?_, fun T _ ρ κ _ _ h ↦ ?_, fun μ _ hμ ↦ ?_, fun T _ κ _ ↦ ?_⟩
+  · exact (hV _ inferInstance).2 (selectsValid_lintegral_le_one hL' T ρ κ inferInstance
+      inferInstance fun t ↦ (hV _ inferInstance).1 (h t))
+  · exact fun hmem ↦ selectsInvalid_lintegral_le_one hL' T ρ κ inferInstance inferInstance
+      (fun t ht ↦ h t ((hV _ inferInstance).2 ht)) ((hV _ inferInstance).1 hmem)
+  · refine lt_of_le_of_lt ?_ (stableInvalidity_lintegral_le_one L μ inferInstance
+      fun h ↦ hμ ((hV _ inferInstance).2 h))
+    refine iSup₂_mono fun q hq ↦ iSup_mono' fun ⟨ν, hν, h⟩ ↦ ⟨⟨ν, hν, ?_⟩, le_rfl⟩
+    have hprob : IsProbabilityMeasure (q • μ + (1 - q) • ν) := ⟨by simp [hq]⟩
+    exact (hV _ hprob).1 h
+  · convert measurableValidity_lintegral_le_one hL T κ inferInstance using 1
+    ext t
+    exact hV _ inferInstance
+
 /-- **Calibration on matched pairs**: for a loss on distinct non-rejections with
 `(1 - a) L(n_a) + a L(r_a) = 1` and `L(n_a) < 1`, a level `a` test has expected loss at most `1`
 exactly when it rejects with probability at most `a`. -/

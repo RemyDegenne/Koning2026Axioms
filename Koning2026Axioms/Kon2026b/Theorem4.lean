@@ -6,6 +6,8 @@ Authors: Remy Degenne
 module
 
 public import Koning2026Axioms.Kon2026b.Defs
+import Koning2026Axioms.Kon2026b.ExpectedLoss
+import Koning2026Axioms.Kon2026b.Score
 
 /-!
 # Theorem 4: the expected-loss representation
@@ -44,6 +46,22 @@ theorem theorem_4 {D : Type*} [MeasurableSpace D] (V : Set (Measure D)) :
         maxValidMix V μ₀ < 1) →
       ∃! L : D → ℝ≥0∞, Measurable L ∧ ⨅ d, L d = 0 ∧
         ∀ μ : Measure D, IsProbabilityMeasure μ → (μ ∈ V ↔ ∫⁻ d, L d ∂μ ≤ 1)) := by
-  sorry
+  -- The normalized loss given by the axioms.
+  have hex (hvalid : SelectsValid V) (hinvalid : SelectsInvalid V) (hstab : StableInvalidity V)
+      (hmeas : MeasurableValidity V) : ∃ L : D → ℝ≥0∞, Measurable L ∧
+        ((∃ d, L d ≠ ⊤) → ⨅ d, L d = 0) ∧
+        ∀ μ : Measure D, IsProbabilityMeasure μ → (μ ∈ V ↔ ∫⁻ d, L d ∂μ ≤ 1) := by
+    obtain ⟨L, hL, hinf, h⟩ := hvalid.exists_loss_bernoulliMeasure hinvalid hstab
+    exact ⟨L, hL hmeas, hinf, fun μ _ ↦ hvalid.mem_iff_lintegral_le_one hinvalid (hL hmeas) h μ⟩
+  refine ⟨⟨fun ⟨hvalid, hinvalid, hstab, hmeas⟩ ↦ ?_,
+    fun ⟨L, hL, hV⟩ ↦ axioms_of_forall_mem_iff_lintegral_le_one hL hV⟩,
+    fun hvalid hinvalid hstab hmeas ⟨μ₀, _, h0, h1⟩ ↦ ?_⟩
+  · obtain ⟨L, hL, -, hV⟩ := hex hvalid hinvalid hstab hmeas
+    exact ⟨L, hL, hV⟩
+  · obtain ⟨L, hL, hinf, hV⟩ := hex hvalid hinvalid hstab hmeas
+    obtain ⟨b, -, hb⟩ := exists_one_lt_lt_top hL hV h0 h1
+    have hinf0 := hinf ⟨b, hb.ne⟩
+    exact ⟨L, ⟨hL, hinf0, hV⟩, fun L' ⟨hL', hinf', hV'⟩ ↦
+      eq_of_forall_mem_iff_lintegral_le_one hL' hL hV' hV hinf' hinf0 h0 h1⟩
 
 end Koning2026Axioms

@@ -47,14 +47,16 @@ Written 2026-12-12, on LMLExplore `93b50b7`.
 | `losses.tex` | B | Theorem 4, Corollaries 2–3, Theorem 5, Propositions 7–8 |
 | `supported.tex` | C | Propositions 2–6, Corollaries 4–5 |
 | `numerical.tex` | D | Theorem 6, Proposition 9 |
-| `library.tex` | E | the representation of a law on the evidence space as a mixture of binary tests ([Kon26b, Lemma 1]), for area A; the finite-dimensional separation behind Theorem 4 |
+| `library.tex` | E | the representation of a law on the evidence space as a mixture of binary tests ([Kon26b, Lemma 1]), for area A |
+| `mixtures.tex` | B | the finite-dimensional separation ([Kon26b, Lemma 2]) and the decomposition of a law into laws on two points ([Kon26b, Lemma 3]), behind Theorem 4 |
 
 Routes: Theorems 1–2 by the representation lemma and calibration; Theorem 3 by the binary tests
-`e_α`; Theorem 4 by separation on finite supports, then independent selection; Theorem 6 by the
+`e_α`; Theorem 4 by separation on finite supports, which gives a score, then independent selection,
+through the decomposition into laws on two points (`Kon2026b/Score.lean`); Theorem 6 by the
 quantile representation on `[0, 1)` and shift averaging, under law invariance across spaces;
 Proposition 9 forward by conditional laws given the index, converse with an independent index.
 
 ## Dependencies
 
-A needs E's representation lemma; B is self-contained (Propositions 7–8 after Theorem 4); C and D
+A needs E's representation lemma; B has its own prerequisites (Proposition 7 after Theorem 4); C and D
 are independent. Areas A (with E), B, C and D can run in parallel.

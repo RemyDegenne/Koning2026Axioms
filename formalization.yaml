@@ -58,9 +58,10 @@ status:
     (Kon2026b/Counterexamples.lean). They were corrected on 2026-12-12, with the decisions recorded
     in notes/statement-corrections.md. Propositions 2-6 and Corollaries 4-5 (the chapter on
     supported decisions and closure) are proved since 2026-12-12, and so are Theorem 6 and
-    Proposition 9 (the chapter on averaging and conditionality), and Theorems 1-3, Corollary 1 and
-    Proposition 1 (the chapters on tests, e-values and p-values).
-  sorry_count: 6
+    Proposition 9 (the chapter on averaging and conditionality), Theorems 1-3, Corollary 1 and
+    Proposition 1 (the chapters on tests, e-values and p-values), and Theorems 4-5, Corollaries 2-3
+    and Propositions 7-8 (the chapter on arbitrary decision problems). The 20 results are proved.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -129,37 +130,37 @@ alignment:
     - source: "thm:expected-loss — Theorem 4"
       lean: "Koning2026Axioms.theorem_4"
       module: "Koning2026Axioms.Kon2026b.Theorem4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Independent selection as closure under kernel mixtures; the measurability of the set of valid indices, which the paper assumes in footnote 3, is one of the axioms."
     - source: "thm:optimal — Theorem 5"
       lean: "Koning2026Axioms.theorem_5"
       module: "Koning2026Axioms.Kon2026b.Theorem5"
-      status: "stated"
+      status: "proved"
       relation: "narrowMatch"
-      note: "Nonnegative utilities, where the paper allows [-∞, ∞]."
+      note: "Nonnegative utilities, where the paper allows [-∞, ∞]. The proof does not use the measurability of the utility and of the optimal e-variable."
     - source: "cor:recovered-calibration — Corollary 2"
       lean: "Koning2026Axioms.corollary_2"
       module: "Koning2026Axioms.Kon2026b.Corollary2"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
-      note: "Assumes the expected-loss representation instead of the axioms."
+      note: "Assumes the expected-loss representation instead of the axioms. The proof does not use the hypotheses 0 < α(d) < 1."
     - source: "cor:losses-composite — Corollary 3"
       lean: "Koning2026Axioms.corollary_3"
       module: "Koning2026Axioms.Kon2026b.Corollary3"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Any countable decision space with measurable singletons, where the paper has the rejection sets of finitely many hypotheses."
     - source: "prp:distinct-non-rejections — Proposition 7"
       lean: "Koning2026Axioms.proposition_7"
       module: "Koning2026Axioms.Kon2026b.Proposition7"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Validity under a fixed P is the set of the laws of valid decisions (law invariance built in); the measurability of the set of valid indices (footnote 3 of the paper) is one of the axioms."
     - source: "prp:power — Proposition 8"
       lean: "Koning2026Axioms.proposition_8"
       module: "Koning2026Axioms.Kon2026b.Proposition8"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Assumes the loss of Proposition 7 instead of the axioms; evidence variables are Markov kernels, for the randomization that the paper allows silently."
     - source: "prp:supported — Proposition 2"

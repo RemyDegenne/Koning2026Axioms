@@ -1,0 +1,96 @@
+\chapter{Complementary convex sets and laws on two points}
+\label{chap:mixtures}
+
+Prerequisites of Theorem~\ref{thm:expected-loss}, from Appendix E of \cite{Kon26b}.
+
+\section{Complementary convex sets}
+
+\begin{theorem}
+\label{thm:proper-separation}
+\lean{Convex.exists_forall_le_forall_ge_exists_lt}
+\leanok
+Let $s$ and $t$ be disjoint nonempty convex sets in a finite-dimensional real normed space. There are a linear functional $f$ and $c \in \R$ with $f \le c$ on $s$ and $f \ge c$ on $t$, and $f(x) < f(y)$ for some $x \in s$, $y \in t$ \cite[Theorem 11.3]{Roc70}.
+\end{theorem}
+
+\begin{proof}
+\leanok
+The point $0$ is not in the convex set $s - t$, hence is properly separated from it.
+\end{proof}
+
+\begin{lemma}
+\label{lem:complementary-convex-core}
+\lean{Convex.exists_affineMap_eq_setOf_nonpos}
+\leanok
+Let $s$ be a convex set in a finite-dimensional real normed space, and $t \subseteq s$ convex with $s \setminus t$ convex. Suppose that $t$ contains every $x \in s$ from which an open segment to a point of $t$ lies in $t$, and that $t$ meets the intrinsic interior of $s$. Then $t = \{x \in s : \ell(x) \le 0\}$ for an affine function $\ell$.
+\end{lemma}
+
+\begin{proof}
+\uses{thm:proper-separation}
+\leanok
+If $t \ne s$, separate $t$ from $s \setminus t$ properly, by an affine function $\ell$ with $\ell \le 0$ on $t$ and $\ell \ge 0$ on $s \setminus t$. If $\ell$ were nonnegative on $s$, it would be minimal at a point of $t$ in the intrinsic interior of $s$, hence constant on $s$. So $\ell(v) < 0$ for some $v \in s$, and $v \in t$. For $x \in s$ with $\ell(x) \le 0$, $\ell < 0$ on the open segment from $x$ to $v$, which lies in $t$, hence $x \in t$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:complementary-convex}
+\lean{Convex.exists_isLeast_isExtreme_eq_setOf_nonpos}
+\leanok
+Let $s$ be a convex set in a finite-dimensional real normed space, and $t \subseteq s$ nonempty and convex with $s \setminus t$ convex. Suppose that $t$ contains every $x \in s$ from which an open segment to a point of $t$ lies in $t$, as it does if $t$ is closed in $s$. Let $F$ be the smallest face of $s$ that contains $t$. Then $t = \{x \in F : \ell(x) \le 0\}$ for an affine function $\ell$.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:complementary-convex-core}
+\leanok
+In finite dimension, $F$ is the smallest face through some point $u \in t$, which is then in the intrinsic interior of $F$. Apply Lemma~\ref{lem:complementary-convex-core} in $F$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:simplex-face}
+\lean{LMLExplore.sub_mem_faceDirection_simplex_iff}
+\leanok
+The smallest face of the simplex of a finite set through a point $p$ is the set of the points with support in that of $p$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $q$ with support in that of $p$, the vector $p - \eps (q - p)$ is in the simplex for $\eps > 0$ small enough.
+\end{proof}
+
+\begin{lemma}
+\label{lem:separation}
+\lean{LMLExplore.exists_mem_iff_sum_mul_nonpos}
+\leanok
+Let $\Delta$ be the simplex of a finite set $I$ and $t \subseteq \Delta$ convex with $\Delta \setminus t$ convex. Suppose that $t$ contains every $p \in \Delta$ from which an open segment to a point of $t$ lies in $t$. There are $J \subseteq I$ and $g : I \to \R$ such that $p \in \Delta$ is in $t$ exactly when its support is in $J$ and $\sum_i p_i g_i \le 0$ \cite[Lemma 2]{Kon26b}.
+\end{lemma}
+
+\begin{proof}
+\uses{thm:complementary-convex, lem:simplex-face}
+\leanok
+Theorem~\ref{thm:complementary-convex} with $g_i$ the value of $\ell$ at the vertex $i$. The set $J$ is the support of the point $u$.
+\end{proof}
+
+\section{Laws on two points}
+
+\begin{theorem}
+\label{thm:mean-decomposition}
+\lean{ProbabilityTheory.exists_bind_bernoulliMeasure_eq, ProbabilityTheory.exists_bind_bernoulliMeasure_eq_of_lintegral_eq_top}
+\leanok
+Let $\mu$ be a probability measure on a measurable space and $f$ a measurable function with values in $[0, \infty]$ and mean $m$ under $\mu$. If $m < \infty$, $\mu$ is a mixture of laws on two points under which $f$ has mean $m$. If $m = \infty$, for every $c < \infty$ it is a mixture of laws on two points under which $f$ has mean at least $c$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+Let $m < \infty$ and $K = \int (f - m)^+ d\mu = \int (m - f)^+ d\mu$. If $K = 0$, $f = m$ almost surely and $\mu$ is a mixture of point masses. Otherwise, draw a pair $(x, x)$ with $f(x) = m$ from $\mu$, and a pair $(x, y)$ with $f(x) < m < f(y)$ from the density $(f(y) - f(x)) / K$ with respect to $\mu \otimes \mu$, and take the law on $\{x, y\}$ that gives $x$ the probability $(f(y) - m) / (f(y) - f(x))$. If $m = \infty$, apply the first case to $\min(f, n)$ for $n$ large enough.
+\end{proof}
+
+\begin{corollary}
+\label{cor:mean-bound-decomposition}
+\lean{ProbabilityTheory.exists_bind_bernoulliMeasure_eq_lintegral_le_iff}
+\leanok
+For every $c < \infty$, $\mu$ is a mixture of laws $\nu$ on two points with $\int f \, d\nu \le c$ exactly when $\int f \, d\mu \le c$ \cite[Lemma 3]{Kon26b}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:mean-decomposition}
+\leanok
+Theorem~\ref{thm:mean-decomposition}, with means at least $c + 1$ if $\int f \, d\mu = \infty$.
+\end{proof}

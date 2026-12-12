@@ -6,6 +6,8 @@ Authors: Remy Degenne
 module
 
 public import Koning2026Axioms.Kon2026b.Defs
+import Koning2026Axioms.Kon2026b.ExpectedLoss
+import Koning2026Axioms.Kon2026b.Score
 
 /-!
 # Corollary 3: expected-loss guarantees for every member of a hypothesis
@@ -39,6 +41,14 @@ theorem corollary_3 {D Hyp : Type*} [Countable D] [MeasurableSpace D]
     (∀ P, SelectsValid (V P) ∧ SelectsInvalid (V P) ∧ StableInvalidity (V P)) ↔
       ∃ L : Hyp → D → ℝ≥0∞, (∀ P, Measurable (L P)) ∧
         ∀ P (μ : Measure D), IsProbabilityMeasure μ → (μ ∈ V P ↔ ∫⁻ d, L P d ∂μ ≤ 1) := by
-  sorry
+  constructor
+  · intro h
+    choose L _ _ hL using fun P ↦
+      (h P).1.exists_loss_bernoulliMeasure (h P).2.1 (h P).2.2
+    exact ⟨L, fun P ↦ measurable_of_countable (L P), fun P μ _ ↦
+      (h P).1.mem_iff_lintegral_le_one (h P).2.1 (measurable_of_countable (L P)) (hL P) μ⟩
+  · rintro ⟨L, hL, hV⟩ P
+    obtain ⟨h1, h2, h3, -⟩ := axioms_of_forall_mem_iff_lintegral_le_one (hL P) (hV P)
+    exact ⟨h1, h2, h3⟩
 
 end Koning2026Axioms

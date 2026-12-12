@@ -1,8 +1,11 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Koning2026Axioms.ForLMLExplore.Analysis.Convex.ComplementaryConvex
+public import Koning2026Axioms.ForLMLExplore.Analysis.Convex.Intrinsic
 public import Koning2026Axioms.ForLMLExplore.MeasureTheory.Constructions.Polish.AnalyticNotMeasurable
 public import Koning2026Axioms.ForLMLExplore.MeasureTheory.Group.AddCircle
 public import Koning2026Axioms.ForLMLExplore.Probability.Distributions.Bernoulli.LevelDecomposition
+public import Koning2026Axioms.ForLMLExplore.Probability.Distributions.Bernoulli.MeanDecomposition
 public import Koning2026Axioms.ForLMLExplore.Probability.Independence.RandomIndex
 public import Koning2026Axioms.Kon2026b.BinaryRepresentation
 public import Koning2026Axioms.Kon2026b.Corollary1
@@ -22,6 +25,7 @@ public import Koning2026Axioms.Kon2026b.Proposition6
 public import Koning2026Axioms.Kon2026b.Proposition7
 public import Koning2026Axioms.Kon2026b.Proposition8
 public import Koning2026Axioms.Kon2026b.Proposition9
+public import Koning2026Axioms.Kon2026b.Score
 public import Koning2026Axioms.Kon2026b.Theorem1
 public import Koning2026Axioms.Kon2026b.Theorem2
 public import Koning2026Axioms.Kon2026b.Theorem3
